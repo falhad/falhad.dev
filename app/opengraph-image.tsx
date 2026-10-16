@@ -24,7 +24,7 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", fontSize: 30, letterSpacing: 2, color: "#C29B6B", textTransform: "uppercase" }}>
-          falhad.dev
+          farh.ad
         </div>
         <div style={{ display: "flex", fontSize: 92, fontWeight: 800, marginTop: 24, lineHeight: 1.05 }}>
           {profile.name}

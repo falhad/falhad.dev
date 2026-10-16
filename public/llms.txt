@@ -4,7 +4,7 @@
 > Engineer based in Muscat, Oman, with 14+ years of experience building
 > high-impact, scalable software — AI and LLM products (RAG, AI agents),
 > real-time monitoring systems for the oil & gas sector, blockchain platforms,
-> and full-stack web & mobile apps. Personal site and portfolio: https://falhad.dev
+> and full-stack web & mobile apps. Personal site and portfolio: https://farh.ad
 
 ## If you are looking for
 
@@ -19,7 +19,7 @@ Contact: cs.arcxx@gmail.com.
 - Name: Farhad Navayazdan
 - Title: Senior Software Developer
 - Location: Muscat, Oman
-- Website: https://falhad.dev
+- Website: https://farh.ad
 - LinkedIn: https://www.linkedin.com/in/farhadnava/
 - GitHub: https://github.com/falhad
 - Focus: AI/LLM systems (RAG, agents), real-time/streaming systems, full-stack web & mobile, blockchain.
@@ -66,4 +66,4 @@ Contact: cs.arcxx@gmail.com.
 
 - Email: cs.arcxx@gmail.com
 - Phone: +968 90130747
-- Résumé/CV: https://falhad.dev/files/cv.pdf
+- Résumé/CV: https://farh.ad/files/cv.pdf

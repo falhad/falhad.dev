@@ -66,7 +66,7 @@ export default function ResumePage() {
           <li><a href={`tel:${profile.phoneTel}`} className="hover:text-[var(--terracotta)]">{profile.phoneDisplay}</a></li>
           <li><a href={profile.linkedin} className="hover:text-[var(--terracotta)]">linkedin.com/in/farhadnava</a></li>
           <li><a href={profile.github} className="hover:text-[var(--terracotta)]">github.com/falhad</a></li>
-          <li><a href={profile.website} className="hover:text-[var(--terracotta)]">falhad.dev</a></li>
+          <li><a href={profile.website} className="hover:text-[var(--terracotta)]">farh.ad</a></li>
         </ul>
       </header>
 
@@ -184,7 +184,7 @@ export default function ResumePage() {
 
       <footer className="mt-10 border-t border-border pt-5 text-xs text-muted-foreground no-print">
         Prefer the interactive version? Visit{" "}
-        <a href="/" className="text-[var(--terracotta)]">falhad.dev</a>.
+        <a href="/" className="text-[var(--terracotta)]">farh.ad</a>.
       </footer>
     </main>
   )

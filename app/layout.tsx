@@ -12,7 +12,7 @@ const GA_ID = "G-43M19ZHY3K"
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" })
 
-const SITE_URL = profile.website // https://falhad.dev
+const SITE_URL = profile.website // https://farh.ad
 const DESCRIPTION =
   "Farhad Navayazdan is a Senior Software Developer and Software Engineer in Muscat, Oman, with 14+ years building AI/LLM and RAG systems, real-time monitoring platforms, blockchain, and full-stack web & mobile apps for oil & gas and beyond."
 
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s — Farhad Navayazdan",
   },
   description: DESCRIPTION,
-  applicationName: "falhad.dev",
+  applicationName: "farh.ad",
   authors: [{ name: profile.name, url: SITE_URL }],
   creator: profile.name,
   publisher: profile.name,
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    siteName: "falhad.dev",
+    siteName: "farh.ad",
     title: "Farhad Navayazdan — Senior Software Developer in Muscat, Oman",
     description: DESCRIPTION,
     locale: "en_US",

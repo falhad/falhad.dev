@@ -62,7 +62,7 @@ export const profile = {
   email: "cs.arcxx@gmail.com",
   phoneDisplay: "+968 90130747",
   phoneTel: "+96890130747",
-  website: "https://falhad.dev",
+  website: "https://farh.ad",
   linkedin: "https://www.linkedin.com/in/farhadnava/",
   github: "https://github.com/falhad",
   resume: "https://drive.google.com/file/d/1bmeJ-Hubz-ovqnJO4WK2s0GcQCj9-jT6/view",

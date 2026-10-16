@@ -256,7 +256,7 @@ function useStickyTexture() {
     x.fillText("Farhad's TODO", S / 2, 95)
     const items: [string, boolean][] = [
       ["Learn Rust (again)", true],
-      ["Ship falhad.dev", true],
+      ["Ship farh.ad", true],
       ["Sleep", false],
       ["Drink coffee", true],
       ["Water Steve", false],
