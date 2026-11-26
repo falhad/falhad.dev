@@ -58,11 +58,16 @@ export function createScreenMaterial(size: [number, number], radius: number): TH
       }
 
       void main() {
-        vec3 a = texture2D(uA, window(vUv, uWinA, uScrollA)).rgb;
-        vec3 b = texture2D(uB, window(vUv, uWinB, uScrollB)).rgb;
-        // The new screen wipes in softly from the left while it fades.
+        // The new screen wipes in from the left. At the edge of the wipe the picture
+        // splits into its colours for a moment, like a signal that locks on.
         float m = smoothstep(0.0, 1.0, clamp(uMix * 1.6 - vUv.x * 0.6, 0.0, 1.0));
-        vec3 col = mix(a, b, m);
+        float edge = m * (1.0 - m) * 4.0;
+        vec2 shift = vec2(edge * 0.022, 0.0);
+        vec2 ua = window(vUv, uWinA, uScrollA);
+        vec2 ub = window(vUv, uWinB, uScrollB);
+        vec3 a = vec3(texture2D(uA, ua + shift).r, texture2D(uA, ua).g, texture2D(uA, ua - shift).b);
+        vec3 b = vec3(texture2D(uB, ub - shift).r, texture2D(uB, ub).g, texture2D(uB, ub + shift).b);
+        vec3 col = mix(a, b, m) + edge * 0.1;
 
         vec2 p = (vUv - 0.5) * uSize;
         vec2 q = abs(p) - uSize * 0.5 + uRadius;

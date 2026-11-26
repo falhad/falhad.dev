@@ -325,3 +325,33 @@ guides for senior engineer portfolios. No site was copied.
 - **Skills.** `coreSkills` in `lib/portfolio-data.ts` lists the tools used most. They show first and large, each with the products that use it (matched against `projects[].technologies`). The same tools are stronger in the group lists.
 - **Email.** The contact address is `hi@farhad.work` (`profile.email`, `public/llms.txt`, and the note in the old site scene).
 - **Known gaps.** `biratex.com` and `nova.ai-energy.om` had no DNS record on 2026-11-20. `qmenu.us` blocks automated capture. These products keep their old image or a cover card.
+
+## Fourth pass: cinematic art direction (2026-11-26)
+
+Farhad asked for a page that makes the visitor say "wow", and gave full freedom. The three earlier passes polished a safe look (white page, one blue accent, quiet motion). This pass changes the art direction. It **cancels these earlier rules**: one accent colour, no intro, no custom cursor. The engine stays: server-rendered text, one 3D canvas for the devices, the scroll → store → canvas data flow, and the static fallback.
+
+Approaches considered: (A) cinematic showcase on the current engine — picked; (B) a particle field that forms a shape per topic — rejected, it hides the real products and is near the "toy" look; (C) type only, no 3D — rejected, it drops the 3D Farhad likes.
+
+- **Dark by default.** The page no longer follows the system setting. The toggle still works and the choice is saved. Light is a warm paper theme.
+- **Signal colour.** Outside Work the accent is orange (`BASE_ACCENT` in `palette.ts`). Inside Work each product brings its own colour (`Project.color`): links, rail, the light behind the device and the background all glide to it. The colour is the registered CSS property `--s-accent` (the old routes use `--accent` for their own theme).
+- **Living background** (`aurora.tsx`). Slow coloured smoke, drawn by a small fragment shader in its own canvas at 0.34 of the screen size. It takes the accent colour, a soft light follows the pointer, and the page scroll pushes it. It is separate from the 3D canvas, so the devices still draw on demand only. With reduced motion it draws a still picture. With no WebGL the CSS gradients of `.s-backdrop` show.
+- **Poster type.** Bricolage Grotesque now loads its width axis (`wdth`), and large type is condensed (75–82%). Key words in headings are set in Instrument Serif italic in the accent colour: write `*word*` in a `Words` text.
+- **Hero.** The name fills the page width (container units). It is white with a "difference" blend, so it inverts where it crosses the 3D cards, which now float over its top right corner. `.s-main` has no z-index, or the blend would not see the canvas.
+- **Opening** (`intro.tsx`). A count from 0 to 100 that waits for the 3D stage (1.5 s at least, 4 s at most), then a curtain lifts and the hero comes in letter by letter. Once per tab (`sessionStorage`, checked by an inline script in `app/page.tsx` before the first paint). Not shown with reduced motion or without JavaScript.
+- **Pointer** (`cursor.tsx`). A dot and a ring replace the native pointer on mouse devices. The ring grows over links; over a device with a live link, or an element with `data-cursor="text"`, it becomes a disc with a label. It also feeds `--mx`/`--my` to `.s-spot` cards (the core tools) for the light that follows the pointer.
+- **Statement band** (`Marquee` in `motion.tsx`). Very large words that move with the scroll: faster, leaning, and reversing with the scroll direction.
+- **Work.** The product name stands very large and faint behind the device (`Ghost`) and drifts with the scroll. A product change splits the screen picture into its colours for a moment (`screen-material.ts`).
+- **Navigation.** A floating pill. On small screens it sits at the bottom, like an app bar. The parts of the bar animate, not the bar: a transform on the bar would trap the fixed pill.
+- **Footer.** The name once more at full width; it fills with colour on hover.
+- **Outlined type is not used.** The variable font builds letters from parts that overlap, and `-webkit-text-stroke` shows the joins. Large decorative type uses a faint fill.
+- **Content.** The About title no longer says "Fourteen years": the data says 12+.
+
+## Fifth pass: hero devices, contact type, product screens (2026-11-26)
+
+Farhad liked the fourth pass but not the hero cards and the contact card. A first try (a deck of product cards that shuffles, and a contact card with a foil effect) was also rejected and is removed. He then chose these options:
+
+- **Hero: the real devices.** The 3D laptop and phone stand together at the top right of the name. The laptop uses the box `[data-stage="hero"]`, the phone the small box `[data-stage="hero-phone"]` inside it, and the phone stands in front (`z` 1.6). Each device goes through its own products, one each `HERO_HOLD` seconds; the phone changes half a beat after the laptop. A tall capture moves down a little while it shows. The light behind each device takes the colour of the product on its screen. On the way to Work the laptop glides to the Work box and the phone leaves. `cards.tsx` and `bookends.ts` are deleted.
+- **Hand-over rule.** A device waits for the other device to leave only when it comes onto the stage (`Motion.wait`). A device that is already on stage does not hide when the other one leaves.
+- **Contact: no object.** One column. The headline is `min(15.5cqi, 25svh)` and the email is `min(8.2cqi, 12svh)`, so they are very large but the section still fits one screen.
+- **Product screens.** New captures (webp) for aiassist.chat, ellix.ai (1585 x 3300) and QMenu (phone, 800 x 1720). Esbaar, Parswater, Sipan and Biratex have no capture: each gets a drawn app screen (`MOCK` in `screens.ts`). Each mockup carries a "CONCEPT MOCKUP" label and shows grey bars in place of numbers, so nobody reads it as real data. A product with no capture and no mockup gets a cover with its name and facts.
+- **Open point.** On 2026-11-26 `nova.ai-energy.om` and `biratex.com` did not resolve in public DNS, so no capture was possible. The page still links to them.

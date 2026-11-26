@@ -1,4 +1,4 @@
-import { profile, type Project } from "@/lib/portfolio-data"
+import type { Project } from "@/lib/portfolio-data"
 import type { DeviceKind } from "./logic"
 
 /** The screen content for a product: its screenshot, or a title card when there is none. */
@@ -27,28 +27,6 @@ export function DeviceFrame({ project, kind, className = "" }: { project: Projec
         <Screen project={project} />
       </div>
       {kind === "laptop" && <div className="s-frame-base" aria-hidden />}
-    </div>
-  )
-}
-
-/**
- * The hero's stack of cards, drawn with CSS: the person's card in front and
- * product screens behind it. It shows while the 3D stack loads, and instead of
- * it when WebGL is not available or the visitor asked for less motion.
- */
-export function CardStackFrame({ projects, className = "" }: { projects: Project[]; className?: string }) {
-  return (
-    <div className={`s-stack ${className}`} aria-hidden>
-      {projects.map((p, i) => (
-        <div key={p.name} className="s-stack-card" style={{ "--i": projects.length - i } as React.CSSProperties}>
-          <Screen project={p} />
-        </div>
-      ))}
-      <div className="s-stack-card s-stack-front" style={{ "--i": 0 } as React.CSSProperties}>
-        <b>{profile.name[0]}</b>
-        <strong>{profile.name}</strong>
-        <span>{profile.title}</span>
-      </div>
     </div>
   )
 }

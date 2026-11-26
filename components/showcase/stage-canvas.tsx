@@ -5,10 +5,9 @@ import { Suspense, useEffect, useMemo, useRef } from "react"
 import * as THREE from "three"
 import type { Project } from "@/lib/portfolio-data"
 import { showcaseProjects as projects } from "./order"
-import { CARD_BOX, layoutCards, useCards } from "./cards"
 import { LAPTOP_BOX, LID_CLOSED, PHONE_BOX, useLaptop, usePhone } from "./devices"
-import { deviceFor, stageModeFor, type StageMode } from "./logic"
-import { useBookendTextures } from "./bookends"
+import { deviceFor, stageModeFor } from "./logic"
+import { accentFor, BASE_ACCENT } from "./palette"
 import { canScroll, scrollScreen, showTexture, tickScreen } from "./screen-material"
 import { useScreenTextures } from "./screens"
 import { setStage, stage, subscribeStage } from "./store"
@@ -21,6 +20,12 @@ const damp = THREE.MathUtils.damp
 const smooth = (t: number) => t * t * (3 - 2 * t)
 
 const kindOf = (p: Project) => deviceFor(p.name)
+
+/** The products each device shows, in page order. On the hero each device goes through its own list. */
+const LAPTOP_STEPS = projects.map((p, i) => (kindOf(p) === "laptop" ? i : -1)).filter((i) => i >= 0)
+const PHONE_STEPS = projects.map((p, i) => (kindOf(p) === "phone" ? i : -1)).filter((i) => i >= 0)
+/** Seconds one product stays on a device screen in the hero. */
+const HERO_HOLD = 3.6
 
 /** A soft round patch of colour: the light behind a device, and the shadow under the laptop. */
 function makeHaze(color: string): THREE.ShaderMaterial {
@@ -46,27 +51,23 @@ function makeHaze(color: string): THREE.ShaderMaterial {
       }`,
   })
 }
-const ACCENT = { light: "#0071e3", dark: "#2997ff" }
 
 /** Resting pose of each device for each part of the page: [tilt x, turn y, roll z]. */
 const LAPTOP_POSE: [number, number, number] = [0.16, -0.3, 0]
-const CARDS_POSE: Record<StageMode, [number, number, number]> = {
-  hero: [0.08, -0.34, 0],
-  work: [0.08, -0.34, 0],
-  end: [0.1, 0.3, 0],
-  away: [0.1, 0.3, 0],
-}
+/** On the hero the two devices stand together, so the laptop turns a little less. */
+const LAPTOP_HERO_POSE: [number, number, number] = [0.14, -0.4, 0]
+const PHONE_HERO_POSE: [number, number, number] = [0.02, -0.5, 0.05]
 const PHONE_POSE: [number, number, number] = [0.04, -0.38, 0.03]
 
 type Slot = { x: number; y: number; s: number }
 
 /** Finds the layout box for a part of the page and converts it to a place and size in the scene. */
 function useAnchors() {
-  const cache = useRef<Partial<Record<StageMode, HTMLElement | null>>>({})
-  return (mode: StageMode, box: [number, number], maxScale: number, out: Slot): boolean => {
+  const cache = useRef<Record<string, HTMLElement | null>>({})
+  return (mode: string, box: [number, number], maxScale: number, out: Slot): boolean => {
     let el = cache.current[mode]
     if (!el || !el.isConnected) {
-      el = document.querySelector<HTMLElement>(`.s-anchor[data-stage="${mode}"]`)
+      el = document.querySelector<HTMLElement>(`[data-stage="${mode}"]`)
       cache.current[mode] = el
     }
     if (!el) return false
@@ -84,7 +85,8 @@ function useAnchors() {
 
 /** One device on the stage: where it is, how big, and how it glides when its box changes. */
 type Motion = {
-  mode: StageMode | null
+  mode: string | null // name of the layout box the device is in
+  wait: boolean // it holds back until the other device has left the stage
   slot: Slot // where the box says it must be, now
   from: Slot // where it was when the box changed
   blend: number // 0..1 glide from `from` to `slot`
@@ -92,43 +94,35 @@ type Motion = {
   spin: number // extra turn that decays — the "turn" on a product change
   off: number // vertical shift while the device hands the stage to the other one
 }
-const newMotion = (): Motion => ({ mode: null, slot: { x: 0, y: 0, s: 1 }, from: { x: 0, y: 0, s: 1 }, blend: 1, show: 0, spin: 0, off: 0 })
+const newMotion = (): Motion => ({ mode: null, wait: false, slot: { x: 0, y: 0, s: 1 }, from: { x: 0, y: 0, s: 1 }, blend: 1, show: 0, spin: 0, off: 0 })
 
 function Devices() {
   const laptop = useLaptop()
   const phone = usePhone()
-  const cards = useCards()
   const { textures, version } = useScreenTextures(projects, kindOf)
-  const bookends = useBookendTextures()
   const invalidate = useThree((s) => s.invalidate)
   const anchor = useAnchors()
 
   const lm = useRef<Motion>(newMotion())
   const pm = useRef<Motion>(newMotion())
-  const cm = useRef<Motion>(newMotion())
   const lid = useRef(LID_CLOSED)
-  const gather = useRef(0)
-  const frontTex = useRef<THREE.Texture | null>(null)
+  /** Seconds the hero has played: it decides which product each device shows there. */
+  const heroTime = useRef(0)
   const lastStep = useRef(-1)
   const lastLaptopStep = useRef(0)
   const lastPhoneStep = useRef(projects.findIndex((p) => kindOf(p) === "phone"))
   const tmp = useMemo<Slot>(() => ({ x: 0, y: 0, s: 1 }), [])
-  const glow = useMemo(() => [makeHaze(ACCENT.light), makeHaze(ACCENT.light), makeHaze(ACCENT.light)], [])
+  const glow = useMemo(() => [makeHaze(BASE_ACCENT.dark), makeHaze(BASE_ACCENT.dark)], [])
   const shade = useMemo(() => makeHaze("#000000"), [])
+  const tintColor = useMemo(() => new THREE.Color(), [])
   const laptopGlow = useRef<THREE.Mesh>(null)
   const phoneGlow = useRef<THREE.Mesh>(null)
-  const cardsGlow = useRef<THREE.Mesh>(null)
   useEffect(
     () => () => {
       glow.forEach((m) => m.dispose())
       shade.dispose()
     },
     [glow, shade],
-  )
-  /** The product screens behind the front card: the first laptop products. */
-  const behind = useMemo(
-    () => projects.map((p, i) => (kindOf(p) === 'laptop' ? i : -1)).filter((i) => i >= 0).slice(0, cards.items.length - 1),
-    [cards],
   )
   const frames = useRef(0)
   /** How far each screen is scrolled now, 0..1. */
@@ -170,7 +164,7 @@ function Devices() {
     entry: number, // where it starts when it takes over from another device
     exit: number, // where it goes when another device takes over
     root: THREE.Group,
-    mode: StageMode,
+    mode: string,
     visible: boolean,
     box: [number, number],
     maxScale: number,
@@ -180,7 +174,9 @@ function Devices() {
   ) => {
     const has = visible && anchor(mode, box, maxScale, tmp)
     // The other device is still on stage: wait for it to clear before this one comes in.
-    const waiting = has && otherShow > 0.2
+    if (!has || otherShow <= 0.2) m.wait = false
+    else if (m.show < 0.05) m.wait = true
+    const waiting = m.wait
     if (has) {
       if (m.mode !== mode) {
         // New box: glide from the place the device is in now. A hidden device just appears there.
@@ -236,9 +232,15 @@ function Devices() {
     const step = stage.step
     const stepKind = kindOf(projects[step] ?? projects[0])
 
-    // Which product each screen shows.
-    if (mode === "hero") lastLaptopStep.current = 0
-    else if (mode === "work") {
+    // Which product each screen shows. On the hero each device goes through its own products.
+    const hero = mode === "hero"
+    if (hero) {
+      if (!stage.intro) heroTime.current += dt
+      const turn = heroTime.current / HERO_HOLD
+      lastLaptopStep.current = LAPTOP_STEPS[Math.floor(turn) % LAPTOP_STEPS.length] ?? 0
+      // The phone changes half a beat after the laptop.
+      if (PHONE_STEPS.length) lastPhoneStep.current = PHONE_STEPS[Math.floor(turn + 0.5) % PHONE_STEPS.length]
+    } else if (mode === "work") {
       if (stepKind === "laptop") lastLaptopStep.current = step
       else lastPhoneStep.current = step
     }
@@ -254,46 +256,39 @@ function Devices() {
       lastStep.current = step
     }
 
-    // The hero and the contact part show the card stack; Work shows the laptop and the phone.
-    const cardsOn = mode === "hero" || mode === "end"
-    const laptopOn = mode === "work" && stepKind === "laptop"
-    const phoneOn = mode === "work" && stepKind === "phone"
+    // On the hero the laptop and the phone stand together. In Work one device shows at a time.
+    const laptopOn = hero || (mode === "work" && stepKind === "laptop")
+    const phoneOn = (hero && PHONE_STEPS.length > 0) || (mode === "work" && stepKind === "phone")
     // Devices hand over along the page: whatever leaves goes the way the page moves.
     const up = VIEW_H * 0.42
     const L = lm.current
     const P = pm.current
-    const C = cm.current
-    let busy = drive(C, L.show, -1, up, laptopOn ? up : 0, cards.root, mode, cardsOn, CARD_BOX, 1.5, CARDS_POSE[mode], dt, t)
-    busy = drive(L, Math.max(P.show, C.show), -1, P.show > 0.05 ? up : -up, phoneOn ? up : cardsOn ? -up : 0, laptop.root, "work", laptopOn, LAPTOP_BOX, 1.5, LAPTOP_POSE, dt, t) || busy
-    busy = drive(P, L.show, 1, -up, laptopOn ? -up : 0, phone.root, "work", phoneOn, PHONE_BOX, 2.8, PHONE_POSE, dt, t) || busy
-
-    // The cards: the front one is the laptop's own desktop in the hero and its mail window at the end.
-    if (mode === "hero") frontTex.current = bookends.hero
-    else if (mode === "end") frontTex.current = bookends.end
-    const faces = [frontTex.current ?? bookends.hero, ...behind.map((i) => textures[i])]
-    cards.items.forEach((it, i) => {
-      if (faces[i]) showTexture(it.face, faces[i])
-      busy = tickScreen(it.face, dt) || busy
-    })
-    // They fan out when they arrive and gather into one message card at the end.
-    gather.current = damp(gather.current, mode === "end" ? 1 : 0, 2.6, dt)
-    if (Math.abs(gather.current - (mode === "end" ? 1 : 0)) > 0.002) busy = true
-    layoutCards(cards, (1 - gather.current * 0.97) * smooth(C.show), gather.current, stage.pointer, t)
+    let busy = drive(L, hero ? 0 : P.show, -1, P.show > 0.05 ? up : -up, phoneOn ? up : 0, laptop.root, hero ? "hero" : "work", laptopOn, LAPTOP_BOX, 1.5, hero ? LAPTOP_HERO_POSE : LAPTOP_POSE, dt, t)
+    busy = drive(P, hero ? 0 : L.show, 1, -up, laptopOn ? -up : 0, phone.root, hero ? "hero-phone" : "work", phoneOn, PHONE_BOX, 2.8, hero ? PHONE_HERO_POSE : PHONE_POSE, dt, t) || busy
+    // On the hero the phone stands in front of the laptop.
+    const phoneZ = hero ? 1.6 : 0
+    phone.root.userData.z = damp((phone.root.userData.z as number | undefined) ?? 0, phoneZ, 4, dt)
+    phone.root.position.z = phone.root.userData.z
+    if (Math.abs(phone.root.userData.z - phoneZ) > 0.002) busy = true
+    // The hero plays by itself: the screens change and the devices float.
+    if (hero && (L.show > 0 || P.show > 0)) busy = true
+    const dark = stage.dark
 
     // The light behind each device stays flat to the camera and follows it.
-    const dark = stage.dark
-    const follow = (mesh: THREE.Mesh | null, mat: THREE.ShaderMaterial, root: THREE.Group, m: Motion, size: number) => {
+    const tint = accentFor(stage.section, step, dark)
+    const follow = (mesh: THREE.Mesh | null, mat: THREE.ShaderMaterial, root: THREE.Group, m: Motion, size: number, color = tint) => {
       if (!mesh) return
       mesh.visible = m.show > 0
       mesh.position.set(root.position.x, root.position.y, -3)
       mesh.scale.setScalar(root.scale.x * size)
-      mat.uniforms.uColor.value.set(dark ? ACCENT.dark : ACCENT.light)
-      mat.uniforms.uAlpha.value = smooth(m.show) * (dark ? 0.3 : 0.1)
+      // The light glides to the colour of the product on screen.
+      mat.uniforms.uColor.value.lerp(tintColor.set(color), 1 - Math.exp(-dt * 3))
+      mat.uniforms.uAlpha.value = smooth(m.show) * (dark ? 0.42 : 0.16)
       mat.blending = dark ? THREE.AdditiveBlending : THREE.NormalBlending
     }
-    follow(laptopGlow.current, glow[0], laptop.root, lm.current, 8.5)
-    follow(phoneGlow.current, glow[1], phone.root, pm.current, 4.2)
-    follow(cardsGlow.current, glow[2], cards.root, cm.current, 9.5)
+    // On the hero each light takes the colour of the product on its own screen.
+    follow(laptopGlow.current, glow[0], laptop.root, lm.current, 8.5, hero ? projects[lastLaptopStep.current].color : tint)
+    follow(phoneGlow.current, glow[1], phone.root, pm.current, 4.2, hero && lastPhoneStep.current >= 0 ? projects[lastPhoneStep.current].color : tint)
     shade.uniforms.uAlpha.value = dark ? 0.6 : 0.3
 
     // Lid: opens when the laptop arrives, closes as it leaves.
@@ -305,8 +300,10 @@ function Devices() {
     // The product's page scrolls inside its screen. In Work the visitor's own scroll
     // moves it (after a short hold at the top).
     const through = THREE.MathUtils.smoothstep(stage.stepProgress, 0.34, 0.96)
-    const wantLaptop = !canScroll(laptop.screen) ? 0 : laptopOn ? through : 0
-    const wantPhone = canScroll(phone.screen) && phoneOn ? through : 0
+    // On the hero the page moves down a little by itself while its product is on screen.
+    const drift = hero ? 0.3 * ((heroTime.current / HERO_HOLD) % 1) : through
+    const wantLaptop = !canScroll(laptop.screen) ? 0 : laptopOn ? drift : 0
+    const wantPhone = canScroll(phone.screen) && phoneOn && !hero ? through : 0
     const sc = scroll.current
     sc.laptop = damp(sc.laptop, wantLaptop, 4, dt)
     sc.phone = damp(sc.phone, wantPhone, 4, dt)
@@ -362,10 +359,6 @@ function Devices() {
       <mesh ref={phoneGlow} material={glow[1]} renderOrder={-2} visible={false}>
         <planeGeometry args={[1, 1]} />
       </mesh>
-      <mesh ref={cardsGlow} material={glow[2]} renderOrder={-2} visible={false}>
-        <planeGeometry args={[1, 1]} />
-      </mesh>
-      <primitive object={cards.root} />
       <primitive object={laptop.root}>
         <mesh material={shade} rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.03, 0.15]} renderOrder={-1}>
           <planeGeometry args={[6.6, 5]} />

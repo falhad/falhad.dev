@@ -1,15 +1,23 @@
 "use client"
 import dynamic from "next/dynamic"
+import { Instrument_Serif } from "next/font/google"
 import Link from "next/link"
 import { Component, useEffect, type ReactNode } from "react"
 import SmoothScrollProvider from "@/components/scroll/smooth-scroll-provider"
 import { profile } from "@/lib/portfolio-data"
 import { showcaseProjects as projects } from "./order"
-import { CursorTip, MuscatClock, useScrollState } from "./motion"
+import Aurora from "./aurora"
+import Cursor from "./cursor"
+import Intro from "./intro"
+import { MuscatClock, useScrollState } from "./motion"
 import { Nav, THEME_KEY } from "./nav"
-import { About, Contact, Experience, Hero, Skills, StackStrip, Work } from "./sections"
+import { accentFor } from "./palette"
+import { About, Contact, Experience, Hero, Skills, StackStrip, Statement, Work } from "./sections"
 import { setStage, useStage } from "./store"
 import "./showcase.css"
+
+// The italic serif for the key words in headings.
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-serif" })
 
 // three.js is browser-only and heavy — it loads after the page text has painted.
 const StageCanvas = dynamic(() => import("./stage-canvas"), { ssr: false })
@@ -40,25 +48,43 @@ class StageBoundary extends Component<{ children: ReactNode }, { broken: boolean
   }
 }
 
+/** The name of the product on screen, very large, behind the device. Decoration only. */
+function Ghost() {
+  const step = useStage((s) => s.step)
+  const on = useStage((s) => s.section === "work")
+  return (
+    <div className="s-ghost" data-on={on} aria-hidden>
+      <div className="s-ghost-track">
+        <span key={step}>{projects[step]?.name}</span>
+      </div>
+    </div>
+  )
+}
+
 export default function ShowcaseApp() {
   const mode = useStage((s) => s.mode)
   const dark = useStage((s) => s.dark)
   const ready = useStage((s) => s.ready)
   const failed = useStage((s) => s.failed)
+  const intro = useStage((s) => s.intro)
+  const section = useStage((s) => s.section)
+  const step = useStage((s) => s.step)
+  const accent = accentFor(section, step, dark)
 
   // Decide once, after mount: theme (saved choice, else the system setting) and
   // whether this device gets the 3D stage.
   useEffect(() => {
-    let isDark = window.matchMedia("(prefers-color-scheme: dark)").matches
+    // The page is made for the dark: that is the default. A saved choice wins.
+    let isDark = true
     try {
       const saved = localStorage.getItem(THEME_KEY)
       if (saved) isDark = saved === "dark"
     } catch {
-      /* storage blocked — follow the system setting */
+      /* storage blocked — keep the default */
     }
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)")
     const decide = () =>
-      setStage({ mode: !reduced.matches && window.innerHeight >= MIN_LIVE_HEIGHT && hasWebGL() ? "live" : "static" })
+      setStage({ decided: true, mode: !reduced.matches && window.innerHeight >= MIN_LIVE_HEIGHT && hasWebGL() ? "live" : "static" })
     setStage({ dark: isDark })
     decide()
     reduced.addEventListener("change", decide)
@@ -76,8 +102,20 @@ export default function ShowcaseApp() {
 
   return (
     <SmoothScrollProvider>
-      <div className="s-root" data-theme={dark ? "dark" : "light"} data-mode={mode} data-ready={ready && !failed}>
+      <div
+        className={`s-root ${serif.variable}`}
+        data-theme={dark ? "dark" : "light"}
+        data-mode={mode}
+        data-ready={ready && !failed}
+        data-intro={intro ? "run" : "done"}
+        style={{ "--s-accent": accent } as React.CSSProperties}
+      >
+        <noscript>
+          <style>{`.s-intro{display:none!important}.s-root .s-line>span,.s-root [data-rise],.s-root .s-nav,.s-root .s-hero-meta>*{transform:none!important;opacity:1!important}`}</style>
+        </noscript>
         <div className="s-backdrop" aria-hidden />
+        <Aurora animate={mode === "live"} />
+        <Ghost />
         {mode === "live" && !failed && (
           <StageBoundary>
             <div className="s-stage" aria-hidden>
@@ -88,6 +126,7 @@ export default function ShowcaseApp() {
         <Nav />
         <main className="s-main">
           <Hero />
+          <Statement />
           <StackStrip />
           <Work />
           <About />
@@ -96,20 +135,26 @@ export default function ShowcaseApp() {
           <Contact />
         </main>
         <footer className="s-foot">
-          <span>
-            © {new Date().getFullYear()} {profile.name}
-          </span>
-          <span>
-            {profile.location}
-            <MuscatClock />
-          </span>
-          <Link href="/old" prefetch={false}>
-            Previous version
-          </Link>
-          <a href="#top">Back to top ↑</a>
+          <p className="s-wordmark" aria-hidden>
+            <span>{profile.name}</span>
+          </p>
+          <div className="s-foot-row">
+            <span>
+              © {new Date().getFullYear()} {profile.name}
+            </span>
+            <span>
+              {profile.location}
+              <MuscatClock />
+            </span>
+            <Link href="/old" prefetch={false}>
+              Previous version
+            </Link>
+            <a href="#top">Back to top ↑</a>
+          </div>
         </footer>
         <div className="s-grain" aria-hidden />
-        {mode === "live" && <CursorTip />}
+        <Intro />
+        {mode === "live" && <Cursor />}
       </div>
     </SmoothScrollProvider>
   )

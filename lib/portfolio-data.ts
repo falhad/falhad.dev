@@ -139,6 +139,7 @@ export const projects: Project[] = [
     technologies: ["Flutter", "Dart"],
     links: { demo: "https://qmenu.us/" },
     image: "/images/projects/qmenu.jpg",
+    screen: "/images/screens/qmenu.webp",
     position: [4.4, 0.1, -2.5],
     color: "#f59e0b", // amber
   },

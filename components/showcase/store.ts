@@ -7,6 +7,10 @@ export type StageState = {
   /** "live": pinned Work section + 3D devices. "static": plain list, no canvas. */
   mode: "static" | "live"
   dark: boolean
+  /** The page has checked the device and chosen its mode. */
+  decided: boolean
+  /** The opening still covers the page. The hero waits for it. */
+  intro: boolean
   /** The canvas has drawn the devices. */
   ready: boolean
   /** WebGL or a model failed: the CSS device frames stay visible. */
@@ -29,7 +33,9 @@ export type StageState = {
 
 export const stage: StageState = {
   mode: "static",
-  dark: false,
+  dark: true,
+  decided: false,
+  intro: true,
   ready: false,
   failed: false,
   section: "top",

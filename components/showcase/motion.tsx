@@ -46,6 +46,7 @@ export function useScrollState(count: number) {
     const pin = root.querySelector<HTMLElement>(".s-work-pin")
     if (mode === "live" && pin) {
       const fills = Array.from(root.querySelectorAll<HTMLElement>(".s-rail i"))
+      const ghost = root.querySelector<HTMLElement>(".s-ghost-track")
       const st = ScrollTrigger.create({
         trigger: pin,
         start: "top top",
@@ -57,6 +58,8 @@ export function useScrollState(count: number) {
           const step = stepFromProgress(self.progress, count)
           stage.stepProgress = Math.min(1, Math.max(0, self.progress * count - step))
           setStage({ step })
+          // The large name behind the device drifts while the visitor reads the product.
+          if (ghost) ghost.style.transform = `translate3d(${(-stage.stepProgress * 16).toFixed(2)}%, 0, 0)`
           // Each product's bar on the rail fills while that product is on screen.
           fills.forEach((el, i) => {
             el.style.transform = `scaleX(${Math.min(1, Math.max(0, self.progress * count - i))})`
@@ -85,6 +88,7 @@ export function useScrollState(count: number) {
 
     // 3. Page progress: the thin line under the navigation.
     const bar = root.querySelector<HTMLElement>(".s-progress")
+    const nav = root.querySelector<HTMLElement>(".s-nav")
     triggers.push(
       ScrollTrigger.create({
         start: 0,
@@ -92,6 +96,7 @@ export function useScrollState(count: number) {
         onUpdate: (self) => {
           stage.pageProgress = self.progress
           if (bar) bar.style.transform = `scaleX(${self.progress})`
+          nav?.classList.toggle("is-scrolled", self.scroll() > 80)
         },
       }),
     )
@@ -263,7 +268,8 @@ export function ScrubText({ text, className }: { text: string; className?: strin
 
 /**
  * A heading whose words rise out of a mask when it enters the view. "\n" in
- * the text starts a new line. The server and static mode show it in place.
+ * the text starts a new line. A word between stars (*word*) is set in the
+ * italic serif, in the accent colour. The server and static mode show it in place.
  */
 export function Words({ text, as: Tag = "h2", className }: { text: string; as?: "h2" | "h3"; className?: string }) {
   const ref = useRef<HTMLHeadingElement>(null)
@@ -286,33 +292,92 @@ export function Words({ text, as: Tag = "h2", className }: { text: string; as?: 
     <Tag ref={ref} className={`s-words ${className ?? ""}`}>
       {text.split("\n").map((line, li) => (
         <span key={li} className="s-words-line">
-          {line.split(" ").map((w, wi) => (
-            <span key={wi}>
-              <span className="s-w">
-                <span style={{ "--i": i++ } as React.CSSProperties}>{w}</span>
-              </span>{" "}
-            </span>
-          ))}
+          {line.split(" ").map((w, wi) => {
+            const em = /^\*(.+)\*$/.exec(w)
+            return (
+              <span key={wi}>
+                <span className="s-w">
+                  <span className={em ? "s-em" : undefined} style={{ "--i": i++ } as React.CSSProperties}>
+                    {em ? em[1] : w}
+                  </span>
+                </span>{" "}
+              </span>
+            )
+          })}
         </span>
       ))}
     </Tag>
   )
 }
 
-/** A small label that follows the pointer while it is over a device that opens a live product. */
-export function CursorTip() {
-  const ref = useRef<HTMLSpanElement>(null)
-  const on = useStage((s) => s.tip)
+/**
+ * A band of very large words that never stops. The page scroll pushes it: it
+ * speeds up, leans, and changes direction with the scroll. Without motion it
+ * is a still line of words.
+ */
+export function Marquee({ items }: { items: string[] }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const mode = useStage((s) => s.mode)
+
   useEffect(() => {
-    const move = (e: PointerEvent) => {
-      if (ref.current) ref.current.style.transform = `translate3d(${e.clientX + 16}px, ${e.clientY + 18}px, 0)`
+    const el = ref.current
+    const track = el?.firstElementChild as HTMLElement | null
+    if (!el || !track || mode !== "live") return
+    let x = 0
+    let raf = 0
+    let dir = -1
+    let vel = 0
+    let lastY = window.scrollY
+    let last = performance.now()
+    let on = false
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000)
+      last = now
+      const y = window.scrollY
+      const dy = y - lastY
+      lastY = y
+      if (dy) dir = dy > 0 ? -1 : 1
+      vel += (Math.abs(dy) - vel) * 0.12
+      x += dir * (70 * dt + vel * 0.8)
+      const half = track.scrollWidth / 2
+      if (x <= -half) x += half
+      if (x > 0) x -= half
+      const lean = Math.max(-9, Math.min(9, -dir * vel * 0.22))
+      track.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0) skewX(${lean.toFixed(2)}deg)`
+      raf = on ? requestAnimationFrame(tick) : 0
     }
-    window.addEventListener("pointermove", move, { passive: true })
-    return () => window.removeEventListener("pointermove", move)
-  }, [])
+    const io = new IntersectionObserver(([e]) => {
+      on = e.isIntersecting
+      if (on && !raf) {
+        last = performance.now()
+        lastY = window.scrollY
+        raf = requestAnimationFrame(tick)
+      }
+    })
+    io.observe(el)
+    return () => {
+      on = false
+      io.disconnect()
+      cancelAnimationFrame(raf)
+      track.style.transform = ""
+    }
+  }, [mode])
+
+  const row = (hidden: boolean) => (
+    <ul aria-hidden={hidden || undefined}>
+      {items.map((t, i) => (
+        <li key={t} data-line={i % 2 === 1 || undefined}>
+          {t}
+        </li>
+      ))}
+    </ul>
+  )
   return (
-    <span ref={ref} className="s-tip" data-on={on} aria-hidden>
-      Open live site ↗
-    </span>
+    <div ref={ref} className="s-marquee">
+      <div className="s-marquee-track">
+        {row(false)}
+        {row(true)}
+      </div>
+    </div>
   )
 }

@@ -55,3 +55,10 @@ export function stageModeFor(sectionId: string): StageMode {
   if (sectionId === "contact") return "end"
   return "away"
 }
+
+export const INTRO_KEY = "s-intro"
+/**
+ * Runs before the first paint. A visitor who saw the intro in this tab does
+ * not see it again: the mark on <html> hides it with CSS before React loads.
+ */
+export const INTRO_SCRIPT = `try{if(sessionStorage.getItem("${INTRO_KEY}"))document.documentElement.dataset.sSeen="1"}catch(e){}`

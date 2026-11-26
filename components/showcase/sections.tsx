@@ -6,11 +6,11 @@ import Magnetic from "@/components/motion/magnetic"
 import {
   awards, certifications, coreSkills, education, experiences, languages, moreProjects, profile, projects, skills, stats,
 } from "@/lib/portfolio-data"
-import { CardStackFrame, DeviceFrame } from "./device-frame"
+import { DeviceFrame } from "./device-frame"
 import { showcaseProjects } from "./order"
 import { SKILL_ICONS } from "./icons"
 import { deviceFor, hostLabel } from "./logic"
-import { Counter, goToStep, MuscatClock, ScrubText, TimelineLine, Words } from "./motion"
+import { Counter, goToStep, Marquee, MuscatClock, ScrubText, TimelineLine, Words } from "./motion"
 import { useStage } from "./store"
 
 const pad = (n: number) => String(n).padStart(2, "0")
@@ -44,42 +44,64 @@ function Head({ index, eyebrow, title, lead, count }: { index: string; eyebrow: 
 
 /* ─────────────────────────────── hero ─────────────────────────────── */
 
+/** The tagline, with its two key words set in the italic serif. */
+function Tagline({ text }: { text: string }) {
+  const key = "fast, delightful"
+  const at = text.indexOf(key)
+  if (at < 0) return <>{text}</>
+  return (
+    <>
+      {text.slice(0, at)}
+      <em className="s-em">{key}</em>
+      {text.slice(at + key.length)}
+    </>
+  )
+}
+
 export function Hero() {
   const [first, ...rest] = profile.name.split(" ")
+  let n = 0
   return (
     <section id="top" data-sec className="s-sec s-hero">
-      <div className="s-hero-text">
-        <p className="s-eyebrow" data-rise>
-          <i className="s-dot" aria-hidden /> {profile.location}
-          <MuscatClock />
-        </p>
+      {/* The 3D laptop lines up with this box and the 3D phone with the small box in it. The CSS laptop shows until they are ready. */}
+      <div className="s-anchor" data-stage="hero" aria-hidden>
+        <DeviceFrame project={showcaseProjects[0]} kind="laptop" className="s-placeholder" />
+        <div className="s-anchor-phone" data-stage="hero-phone" />
+      </div>
+      <p className="s-eyebrow s-hero-eyebrow" data-rise>
+        <i className="s-dot" aria-hidden /> Open to new projects <span aria-hidden>/</span> {profile.location}
+        <MuscatClock />
+      </p>
+      <div className="s-hero-name">
+        {/* The name is white with a "difference" blend: it turns dark where it crosses the bright cards. */}
         <h1 className="s-h1" aria-label={profile.name}>
-          <span className="s-line" aria-hidden>
-            <span>{first}</span>
-          </span>
-          <span className="s-line" aria-hidden>
-            <span>{rest.join(" ")}</span>
-          </span>
+          {[first, rest.join(" ")].map((line) => (
+            <span key={line} className="s-line" aria-hidden>
+              {[...line].map((ch, i) => (
+                <span key={i} style={{ "--i": n++ } as React.CSSProperties}>
+                  {ch}
+                </span>
+              ))}
+            </span>
+          ))}
         </h1>
+      </div>
+      <div className="s-hero-foot">
         <p className="s-sub" data-rise>
-          {profile.title}. {profile.tagline}
+          <b>{profile.title}.</b> <Tagline text={profile.tagline} />
         </p>
         <div className="s-actions" data-rise>
-          <Magnetic strength={0.25}>
-            <a href="#work" className="s-btn s-btn-solid">
-              See my work
+          <Magnetic strength={0.3}>
+            <a href="#work" className="s-btn s-btn-solid s-btn-lg">
+              See my work <ArrowDown size={16} />
             </a>
           </Magnetic>
-          <Magnetic strength={0.25}>
-            <a href="#contact" className="s-btn">
+          <Magnetic strength={0.3}>
+            <a href="#contact" className="s-btn s-btn-lg">
               Get in touch
             </a>
           </Magnetic>
         </div>
-      </div>
-      {/* The 3D card stack lines up with this box. The CSS stack shows until it is ready. */}
-      <div className="s-anchor" data-stage="hero">
-        <CardStackFrame projects={projects.slice(0, 3)} className="s-placeholder" />
       </div>
       <dl className="s-hero-meta" data-rise>
         <div>
@@ -93,8 +115,8 @@ export function Hero() {
           </div>
         ))}
         <div>
-          <dt>Based in</dt>
-          <dd>{profile.location}</dd>
+          <dt>Focus</dt>
+          <dd>AI · Real-time · Mobile</dd>
         </div>
         <a href="#work" className="s-cue">
           Scroll <ArrowDown size={14} />
@@ -102,6 +124,15 @@ export function Hero() {
       </dl>
     </section>
   )
+}
+
+/* ─────────────────────────────── statement band ─────────────────────────────── */
+
+const FIELDS = ["AI & LLM systems", "Real-time platforms", "Mobile apps", "Blockchain", "Zero to launch"]
+
+/** What Farhad builds, in one moving line. The page scroll pushes it. */
+export function Statement() {
+  return <Marquee items={FIELDS} />
 }
 
 /* ─────────────────────────────── stack strip ─────────────────────────────── */
@@ -142,7 +173,7 @@ export function Work() {
 
   return (
     <section id="work" data-sec className="s-sec s-work">
-      <Head index="01" eyebrow="Selected work" title="Products I built and shipped." count={n} />
+      <Head index="01" eyebrow="Selected work" title="Products I built and *shipped.*" count={n} />
       <div className="s-work-pin">
         <div className="s-work-text">
           {showcaseProjects.map((p, i) => (
@@ -227,7 +258,7 @@ export function Work() {
 export function About() {
   return (
     <section id="about" data-sec className="s-sec">
-      <Head index="02" eyebrow="About" title="Fourteen years of software that ships." />
+      <Head index="02" eyebrow="About" title="I turn business needs into software that *ships.*" />
       <div className="s-about">
         <div className="s-about-text">
           <ScrubText text={profile.summary} className="s-p s-p-lg" />
@@ -246,7 +277,7 @@ export function About() {
         </Reveal>
       </div>
       <Reveal y={24}>
-        <dl className="s-stats">
+        <dl className="s-stats" style={{ "--n": stats.length } as React.CSSProperties}>
           {stats.map((s) => (
             <div key={s.label}>
               <dd>
@@ -268,7 +299,7 @@ const SHORT = 2 // points an older role shows before "more"
 export function Experience() {
   return (
     <section id="experience" data-sec className="s-sec">
-      <Head index="03" eyebrow="Experience" title="Where I worked." count={experiences.length} />
+      <Head index="03" eyebrow="Experience" title="Where I *worked.*" count={experiences.length} />
       <ol className="s-timeline">
         <TimelineLine />
         {experiences.map((e, i) => {
@@ -319,7 +350,7 @@ export function Experience() {
 export function Skills() {
   return (
     <section id="skills" data-sec className="s-sec">
-      <Head index="04" eyebrow="Skills" title="The tools I build with." />
+      <Head index="04" eyebrow="Skills" title="The tools I *build* with." />
       {/* The tools used most, each with the products that prove it. */}
       <Reveal y={24}>
         <ol className="s-core" aria-label="Core tools">
@@ -327,7 +358,7 @@ export function Skills() {
             const used = projects.filter((p) => p.technologies.includes(name)).map((p) => p.name)
             const icon = SKILL_ICONS[name]
             return (
-              <li key={name}>
+              <li key={name} className="s-spot">
                 <span className="s-core-n">
                   {pad(i + 1)}
                   {icon && (
@@ -444,13 +475,15 @@ export function Contact() {
             <span>05</span> Contact
           </p>
         </Reveal>
-        <Words text={"Let\u2019s build\nsomething."} className="s-cta" />
+        <Words text={"Let\u2019s build\n*something.*"} className="s-cta" />
         <Reveal y={16} delay={0.15}>
           <p className="s-lead">Open to AI and LLM systems, real-time platforms, and products from zero to launch.</p>
         </Reveal>
         <Reveal y={24}>
           <p className="s-mail">
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            <a href={`mailto:${profile.email}`} data-cursor="Say hi">
+              <span>{profile.email}</span>
+            </a>
             <button type="button" className="s-icon-btn" onClick={copy} aria-label="Copy email address">
               {copied ? <Check size={15} /> : <Copy size={15} />}
             </button>
@@ -493,8 +526,6 @@ export function Contact() {
           </div>
         </Reveal>
       </div>
-      {/* The cards gather here into one message card. */}
-      <div className="s-anchor s-anchor-end" data-stage="end" aria-hidden />
     </section>
   )
 }

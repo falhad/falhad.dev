@@ -28,9 +28,17 @@ export function Nav() {
   }
 
   return (
+    <>
+    <span className="s-progress" aria-hidden />
     <header className="s-nav">
-      <a href="#top" className="s-brand">
-        {profile.name}
+      <a href="#top" className="s-brand" aria-label={`${profile.name} — back to top`}>
+        <b aria-hidden>
+          {profile.name
+            .split(" ")
+            .map((w) => w[0])
+            .join("")}
+        </b>
+        <span>{profile.name}</span>
       </a>
       <nav aria-label="Sections">
         {LINKS.map((l) => (
@@ -47,7 +55,7 @@ export function Nav() {
           <FileText size={14} /> Resume
         </a>
       </div>
-      <span className="s-progress" aria-hidden />
     </header>
+    </>
   )
 }

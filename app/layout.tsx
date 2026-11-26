@@ -10,7 +10,7 @@ import { PersonJsonLd } from "@/components/seo/json-ld"
 const GA_ID = "G-43M19ZHY3K"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" })
+const display = Bricolage_Grotesque({ subsets: ["latin"], axes: ["opsz", "wdth"], variable: "--font-display" })
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" })
 
 const SITE_URL = profile.website // https://farh.ad
