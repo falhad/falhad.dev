@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { Inter, Bricolage_Grotesque } from "next/font/google"
+import { Inter, Bricolage_Grotesque, JetBrains_Mono } from "next/font/google"
 import Script from "next/script"
 import "./globals.css"
 import type React from "react"
@@ -11,15 +11,16 @@ const GA_ID = "G-43M19ZHY3K"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" })
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" })
 
 const SITE_URL = profile.website // https://farh.ad
 const DESCRIPTION =
-  "Farhad Navayazdan is a Senior Software Developer and Software Engineer in Muscat, Oman, with 14+ years building AI/LLM and RAG systems, real-time monitoring platforms, blockchain, and full-stack web & mobile apps for oil & gas and beyond."
+  "Farhad Navayazdan is a Senior Software Engineer in Muscat, Oman, with 12+ years building AI/LLM and RAG systems, real-time monitoring platforms, blockchain, and full-stack web & mobile apps for oil & gas and beyond."
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Farhad Navayazdan — Senior Software Developer in Muscat, Oman | AI, LLM & RAG",
+    default: "Farhad Navayazdan — Senior Software Engineer in Muscat, Oman | AI, LLM & RAG",
     template: "%s — Farhad Navayazdan",
   },
   description: DESCRIPTION,
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
     "Software Developer",
     "Software Engineer",
     "Full Stack Developer",
-    "Senior Software Developer",
+    "Senior Software Engineer",
     "Rust Developer",
     "Next.js Developer",
     "Kotlin Developer",
@@ -64,13 +65,13 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: "farh.ad",
-    title: "Farhad Navayazdan — Senior Software Developer in Muscat, Oman",
+    title: "Farhad Navayazdan — Senior Software Engineer in Muscat, Oman",
     description: DESCRIPTION,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Farhad Navayazdan — Senior Software Developer in Muscat, Oman",
+    title: "Farhad Navayazdan — Senior Software Engineer in Muscat, Oman",
     description: DESCRIPTION,
     creator: "@falhad",
   },
@@ -80,13 +81,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0c0906",
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#ffffff" }, { media: "(prefers-color-scheme: dark)", color: "#000000" }],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${display.variable} font-sans`}>
+      <body className={`${inter.variable} ${display.variable} ${mono.variable} font-sans`}>
         <PersonJsonLd />
         {children}
         <Toaster />

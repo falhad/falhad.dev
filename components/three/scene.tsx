@@ -331,7 +331,7 @@ function makeStickyNote(lines: string[], bg: string, maxFs = 104) {
 const FRONT_STICKIES: { lines: string[]; bg: string; x: number; rot: number; fs?: number }[] = [
   { lines: ["deploy on", "Friday"], bg: "#fff27a", x: -3.35, rot: 0.06, fs: 72 },
   { lines: ["ship >", "perfect"], bg: "#ffb3c7", x: -2.68, rot: -0.06, fs: 72 },
-  { lines: ["email:", "cs.arcxx@gmail.com", "whatsapp:", "+968 90130747"], bg: "#a7d8ff", x: -2.02, rot: 0.05 },
+  { lines: ["email:", "hi@farhad.work", "whatsapp:", "+968 90130747"], bg: "#a7d8ff", x: -2.02, rot: 0.05 },
 ]
 
 // The phone's lock screen — a canvas texture. Off (black) by default; flashes on
@@ -628,7 +628,7 @@ const SPEAKER_SIZE = 1.15
 
 // ---- Desk object personalities ----
 const MUG_LINES = [
-  "☕ Ah, fuel. This is what 14 years of shipping runs on.",
+  "☕ Ah, fuel. This is what 12 years of shipping runs on.",
   "Sip. Okay, now the code will compile.",
   "Careful, it's hot — like my take on tabs vs spaces.",
   "One more cup and I'll refactor the whole universe.",
@@ -675,7 +675,7 @@ const MAC_LINES = [
   "Closed lid, open mind. Give me a scroll ↓",
   "Yes, I have stickers. No, you can't see them yet.",
   "One does not simply click me open. One scrolls ↓",
-  "Warning: opening me may reveal 14 years of shipped code.",
+  "Warning: opening me may reveal 12 years of shipped code.",
   "I'm not sleeping, I'm in low-power genius mode.",
 ]
 const MINION_LINES = [

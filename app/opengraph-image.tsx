@@ -3,7 +3,7 @@ import { profile } from "@/lib/portfolio-data"
 
 // Auto-generated social preview card (og:image + twitter:image). Next serves
 // this at /opengraph-image and wires the meta tags automatically.
-export const alt = "Farhad Navayazdan — Senior Software Developer"
+export const alt = "Farhad Navayazdan — Senior Software Engineer"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -33,7 +33,7 @@ export default function OpengraphImage() {
           {profile.title}
         </div>
         <div style={{ display: "flex", fontSize: 30, color: "#8a8172", marginTop: 40, maxWidth: 900 }}>
-          14+ years · AI/LLM · Rust · Next.js · Blockchain · Oil &amp; Gas systems
+          12+ years · AI/LLM · Rust · Next.js · Blockchain · Oil &amp; Gas systems
         </div>
       </div>
     ),

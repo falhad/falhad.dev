@@ -11,6 +11,9 @@ export type Project = {
   // Optional cover image (screenshot) shown in Selected Work. When absent, a
   // branded gradient card is rendered instead.
   image?: string
+  // Optional tall capture of the live product (full page width). The 3D device
+  // scrolls it inside its screen. When absent, `image` or a cover card shows.
+  screen?: string
   // Position on the constellation, in world units. z is depth.
   position: [number, number, number]
   color: string // node hue
@@ -56,20 +59,20 @@ export type AwardItem = {
 
 export const profile = {
   name: "Farhad Navayazdan",
-  title: "Senior Software Developer",
+  title: "Senior Software Engineer",
   tagline: "I build fast, delightful software — from oil & gas monitoring to blockchain and AI.",
   location: "Muscat, Oman",
-  email: "cs.arcxx@gmail.com",
+  email: "hi@farhad.work",
   phoneDisplay: "+968 90130747",
   phoneTel: "+96890130747",
   website: "https://farh.ad",
   linkedin: "https://www.linkedin.com/in/farhadnava/",
   github: "https://github.com/falhad",
-  resume: "https://drive.google.com/file/d/1bmeJ-Hubz-ovqnJO4WK2s0GcQCj9-jT6/view",
+  resume: "https://drive.google.com/file/d/1VO1K_89eU3sLMwMy6QGw2GLQ3KD-8RKu/view",
   avatar:
     "https://storage.rxresu.me/cm3e7oe3l00mgdbpo4c2nq7yn/pictures/cm3e7oe3l00mgdbpo4c2nq7yn.jpg",
   summary:
-    "Innovative Senior Software Developer with over 14 years of experience delivering high-impact, scalable software solutions, including specialized applications for the oil and gas sector. Adept at solving complex technical challenges, optimizing system performance, and leading projects from concept to deployment.",
+    "Senior Software Engineer with 12+ years of experience translating business needs into software systems. Owns the development process from requirements analysis and system design through implementation and delivery. Experienced in enterprise and industrial environments, with a focus on maintainable systems that evolve with the business.",
 }
 
 export const projects: Project[] = [
@@ -77,10 +80,11 @@ export const projects: Project[] = [
     name: "aiassist.chat",
     tagline: "AI support widget SaaS",
     description:
-      "AI customer-support chat widget — RAG over your own knowledge base, live analytics, and team tools. A self-built SaaS platform.",
+      "Multi-tenant AI assistant platform — retrieval-augmented generation over your own knowledge base, vector search, AI service integrations and an embeddable website widget. Founded, designed and built end to end.",
     technologies: ["Next.js", "Rust", "LLMs", "RAG"],
     links: { demo: "https://aiassist.chat" },
     image: "/images/projects/aiassist.jpg",
+    screen: "/images/screens/aiassist.webp",
     position: [0, 0, 0],
     color: "#6366f1", // indigo
   },
@@ -92,6 +96,7 @@ export const projects: Project[] = [
     technologies: ["LLMs", "RAG", "Next.js"],
     links: { demo: "https://ellix.ai" },
     image: "/images/projects/ellix.jpg",
+    screen: "/images/screens/ellix.webp",
     position: [0, 0, 0],
     color: "#22d3ee", // cyan
   },
@@ -104,6 +109,16 @@ export const projects: Project[] = [
     links: { demo: "https://nova.ai-energy.om" },
     image: "/images/projects/ai-energy.jpg",
     position: [-2.9, 3.0, -2],
+    color: "#e879f9", // fuchsia
+  },
+  {
+    name: "Esbaar",
+    tagline: "Industrial drone & rig ops",
+    description:
+      "Industrial web platforms for drone operations, permitting and data processing, plus live rig monitoring with WebRTC video and WITS drilling telemetry — built for oil and gas operators in Oman.",
+    technologies: ["Rust", "Next.js", "FastAPI", "PostGIS", "WebRTC"],
+    links: {},
+    position: [-4.6, 0.4, -2.2],
     color: "#e879f9", // fuchsia
   },
   {
@@ -131,7 +146,7 @@ export const projects: Project[] = [
     name: "Sipan",
     tagline: "Inspection & lifecycle",
     description:
-      "Web and mobile application for equipment inspection, lifecycle management, ticketing and customizable reporting at NIOC. Kotlin Android app with a Django backend.",
+      "Web and mobile application for equipment inspection, lifecycle management, ticketing and customizable reporting for a national oil company. Kotlin Android app with a Django backend.",
     technologies: ["Kotlin", "Django", "PostgreSQL"],
     links: {},
     position: [4.0, -1.6, -1.5],
@@ -231,47 +246,47 @@ export const moreProjects: MoreProject[] = [
 export const experiences: Experience[] = [
   {
     company: "Esbaar",
-    position: "Senior Software Developer",
+    position: "Senior Software Engineer",
     location: "Muscat, Oman",
     date: "Oct 2023 to Present",
     when: "2023 — Now",
     scenePos: [-2.0, 2.4, 1.2],
     color: "#e879f9",
     responsibilities: [
-      "Built LLM chatbots and AI assistants with RAG over internal knowledge bases",
-      "Developed drone and fleet-management systems for field operations",
-      "Improved system performance by 40% through code optimization",
-      "Implemented WebRTC for real-time video streaming of rig activities",
-      "Integrated Socket.IO for live WITS data transmission",
-      "Redesigned dashboard and UI with React for improved user experience",
-      "Contributed to RIG-AI deployment for PDO, enhancing safety measures",
+      "Design and develop industrial web platforms for drone operations, permitting and data processing using Rust, Next.js, FastAPI and PostgreSQL/PostGIS",
+      "Integrated WebRTC video streaming and live WITS drilling telemetry through Socket.IO for remote rig monitoring; redesigned operational dashboards in React",
+      "Develop Python services and Next.js interfaces for industrial data ingestion, video workflows and enterprise AI applications, using S3-compatible storage and Docker/k3s",
+      "Refactored and optimized industrial software to reduce resource consumption and improve maintainability",
     ],
   },
   {
     company: "Farabin",
-    position: "Senior Software Developer",
+    position: "Senior Software Engineer · Contract & freelance",
     date: "May 2022 to Aug 2023",
     when: "2022 — 23",
     scenePos: [3.4, 1.6, -0.8],
     color: "#22d3ee",
     responsibilities: [
-      "Designed and developed a web and mobile application for Equipment Inspection and Lifecycle Management for NIOC",
+      "Designed and developed a web and mobile application for Equipment Inspection and Lifecycle Management for a national oil company",
       "Built a user management system with role-based access control",
       "Implemented features for tracking equipment lifecycle, including usage history and maintenance",
       "Developed tools for inspection management with customizable dashboards and reports",
       "Ensured offline accessibility for uninterrupted functionality",
+      "Implemented guided inspections and multimedia ticketing",
+      "Developed an Android SIP client",
       "Planned advanced features like Risk-Based Inspection (RBI) and Preventive Maintenance Optimization (PMO)",
     ],
   },
   {
     company: "Biratex Co.",
-    position: "CTO",
+    position: "Software Engineer & CTO",
     location: "Tehran, Iran",
-    date: "Apr 2021 to March 2023",
+    date: "Apr 2021 to Sep 2023",
     when: "2021 — 23",
     scenePos: [-4.4, 1.0, -3.5],
     color: "#a78bfa",
     responsibilities: [
+      "Developed a cryptocurrency exchange with Spring Boot services, Kotlin/Jetpack Compose for Android and Compose for desktop",
       "Developed an advanced stock market analysis platform using Python and AI",
       "Led DevOps initiatives to optimize deployment pipelines and monitor infrastructure",
       "Implemented CI/CD pipelines using Docker and Kubernetes",
@@ -289,18 +304,19 @@ export const experiences: Experience[] = [
       "Designed and implemented a blockchain-based platform for water share tokenization",
       "Enhanced system reliability and scalability through performance optimization",
       "Delivered features like decentralized transaction tracking and detailed analytics",
+      "The platform was incorporated into a larger solution for energy and utility resource management",
     ],
   },
   {
     company: "Fardad Co",
     position: "Fullstack Developer",
     location: "Yazd, Iran",
-    date: "Mar 2019 to Jan 2020",
+    date: "Mar 2019 to May 2020",
     when: "2019 — 20",
     scenePos: [-3.6, 2.2, -8.5],
     color: "#f59e0b",
     responsibilities: [
-      "Designed a platform for efficient tile and stone sales, with supply-chain tracking",
+      "Designed a B2B platform for tile and stone sales, inventory, order processing and supply-chain tracking",
     ],
   },
   {
@@ -329,6 +345,14 @@ export const experiences: Experience[] = [
       "Developed a web application to manage parking access and route permissions",
       "Improved parking system efficiency by enhancing security and simplifying workflows",
     ],
+  },
+  {
+    company: "Pishgaman IRSA",
+    position: "Web & Android Developer",
+    date: "2013 to 2014",
+    when: "2013 — 14",
+    color: "#fbbf24",
+    responsibilities: ["Built Android and web features for an online food-ordering platform"],
   },
 ]
 
@@ -362,7 +386,7 @@ export const skills: SkillCategory[] = [
   },
   {
     category: "Tools And DB's",
-    items: ["Git", "Docker", "CI/CD", "PostgreSQL", "MongoDB", "Redis", "Neo4j"],
+    items: ["Git", "Docker", "Kubernetes / k3s", "AWS", "Terraform", "CI/CD", "Grafana", "PostgreSQL", "PostGIS", "MongoDB", "Redis", "Qdrant", "Neo4j"],
   },
   {
     category: "Networking",
@@ -372,18 +396,24 @@ export const skills: SkillCategory[] = [
       "Socket Programming",
       "Netty",
       "Socket.io",
+      "WebSockets",
+      "WITS telemetry",
       "WebRTC",
       "Video Optimization",
     ],
   },
 ]
 
+// The tools used most. The Skills section shows them first and large, each
+// with the products it was used in (matched against `projects[].technologies`).
+export const coreSkills: string[] = ["LLMs", "RAG", "Rust", "Kotlin", "Python", "Next.js"]
+
 export const education: Education[] = [
   {
-    degree: "Master's in Computer Networks And Communications",
+    degree: "Master's in Computer Systems Networking and Telecommunications",
     institution: "University of Yazd",
     location: "Yazd, Iran",
-    date: "Sep 2018 to Nov 2021",
+    date: "2018 to 2021",
   },
   {
     degree: "Bachelor's in Computer Software Engineering",
@@ -391,6 +421,11 @@ export const education: Education[] = [
     location: "Yazd, Iran",
     date: "Sep 2012 to May 2017",
   },
+]
+
+export const languages = [
+  { name: "Persian", level: "Native" },
+  { name: "English", level: "Professional working proficiency" },
 ]
 
 export const certifications: Certification[] = [
@@ -431,10 +466,9 @@ export const awards: AwardItem[] = [
 ]
 
 export const stats = [
-  { value: "14+", label: "Years shipping" },
+  { value: "12+", label: "Years shipping" },
   { value: "20+", label: "Projects delivered" },
-  { value: "40%", label: "Perf gains delivered" },
-  { value: "∞", label: "Coffees consumed" },
+  { value: String(experiences.length), label: "Teams & companies" },
 ]
 
 // Each planet in the 3D scene is a skill area. Clicking one reveals the projects
@@ -473,10 +507,10 @@ export const skillPlanets: SkillPlanet[] = [
     color: "#e879f9",
     scenePos: [-2.0, 2.2, 1.5],
     blurb:
-      "Live rig monitoring at scale — real-time video and WITS telemetry delivered with sub-second latency for distributed teams.",
+      "Remote rig monitoring — live WebRTC video and WITS drilling telemetry for distributed teams.",
     tech: ["WebRTC", "Socket.IO", "WITS", "Netty", "Video Optimization"],
     projects: ["AI Energy"],
-    roles: [{ company: "Esbaar", note: "WebRTC rig video + Socket.IO WITS streaming; +40% perf" }],
+    roles: [{ company: "Esbaar", note: "WebRTC rig video + Socket.IO WITS streaming" }],
   },
   {
     name: "Mobile Engineering",
@@ -488,7 +522,7 @@ export const skillPlanets: SkillPlanet[] = [
     tech: ["Kotlin", "Flutter", "Dart", "Jetpack Compose", "KMP"],
     projects: ["QMenu", "Sipan", "Biratex"],
     roles: [
-      { company: "Farabin", note: "NIOC equipment-inspection mobile app" },
+      { company: "Farabin", note: "national oil company equipment-inspection mobile app" },
       { company: "Sandbad Accelerator", note: "Android social platform & crypto trading assistant" },
     ],
   },
@@ -503,7 +537,7 @@ export const skillPlanets: SkillPlanet[] = [
     projects: ["AI Energy", "Biratex", "Sipan"],
     roles: [
       { company: "Biratex Co.", note: "AI stock-analysis platform, as CTO" },
-      { company: "Esbaar", note: "backend refactor, +40% performance" },
+      { company: "Esbaar", note: "refactor to cut resource use" },
     ],
   },
   {

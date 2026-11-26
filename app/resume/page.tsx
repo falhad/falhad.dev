@@ -18,11 +18,11 @@ import ResumeActions from "@/components/resume/resume-actions"
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "Resume of Farhad Navayazdan — Senior Software Developer & Software Engineer in Muscat, Oman. 14+ years across AI/LLM, RAG, real-time systems, blockchain, and full-stack web & mobile.",
+    "Resume of Farhad Navayazdan — Senior Software Engineer in Muscat, Oman. 12+ years across AI/LLM, RAG, real-time systems, blockchain, and full-stack web & mobile.",
   alternates: { canonical: "/resume" },
   openGraph: {
     title: "Farhad Navayazdan — Resume",
-    description: "Senior Software Developer & Software Engineer · Muscat, Oman · 14+ years · AI/LLM, Rust, Next.js.",
+    description: "Senior Software Engineer · Muscat, Oman · 12+ years · AI/LLM, Rust, Next.js.",
     url: "/resume",
   },
 }
@@ -56,7 +56,7 @@ export default function ResumePage() {
       <header className="border-b border-border pb-6 print:border-black/30">
         <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">{profile.name}</h1>
         <p className="mt-2 text-lg text-foreground/80 print:text-black">
-          Senior Software Developer &amp; Software Engineer
+          Senior Software Engineer
         </p>
         <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-[var(--terracotta)]/15 px-3 py-1 text-sm font-medium text-[var(--terracotta)] print:bg-transparent print:px-0 print:text-black">
           <span aria-hidden>🟢</span> Open to senior roles · Muscat, Oman or remote worldwide
