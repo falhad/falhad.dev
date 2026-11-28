@@ -83,6 +83,8 @@ export const baseMetadata: Metadata = {
     images: [OG_IMAGE.url],
   },
   category: "technology",
+  // Bing Webmaster Tools reads this tag to verify the site. Do not remove it.
+  verification: { other: { "msvalidate.01": "DF957CDCC8FD44F65671A95BE96252F8" } },
 }
 
 /** Metadata for one content page: its own title, description and canonical URL. */
