@@ -1,13 +1,12 @@
 import { ImageResponse } from "next/og"
 import { profile } from "@/lib/portfolio-data"
+import { OG_IMAGE } from "@/lib/seo"
 
-// Auto-generated social preview card (og:image + twitter:image). Next serves
-// this at /opengraph-image and wires the meta tags automatically.
-export const alt = "Farhad Navayazdan — Senior Software Engineer"
-export const size = { width: 1200, height: 630 }
-export const contentType = "image/png"
+// The social preview card (og:image and twitter:image) of every page.
+// It is a route with a fixed URL, so each page can name it in its metadata.
+export const dynamic = "force-static"
 
-export default function OpengraphImage() {
+export function GET() {
   return new ImageResponse(
     (
       <div
@@ -33,10 +32,10 @@ export default function OpengraphImage() {
           {profile.title}
         </div>
         <div style={{ display: "flex", fontSize: 30, color: "#8a8172", marginTop: 40, maxWidth: 900 }}>
-          12+ years · AI/LLM · Rust · Next.js · Blockchain · Oil &amp; Gas systems
+          {profile.years} years · AI/LLM · Rust · Next.js · Blockchain · Oil &amp; Gas systems
         </div>
       </div>
     ),
-    { ...size },
+    { width: OG_IMAGE.width, height: OG_IMAGE.height },
   )
 }

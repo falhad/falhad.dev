@@ -1,0 +1,196 @@
+/* The content pages: services, hire, case studies and the Arabic page.
+   They sit on the tokens of the home page (.s-root in showcase.css) and add
+   only layout. All spacing uses logical properties, so the Arabic page (RTL)
+   needs no second set of rules. */
+
+.p-root { --p-color: #ff5a1f; }
+/* A case study takes the colour of its product. On a light page it is darker, to keep contrast. */
+.p-root[data-color] { --s-accent: var(--p-color); }
+.p-root[data-color][data-theme="light"] { --s-accent: color-mix(in srgb, var(--p-color) 62%, #000); }
+.p-root[data-theme="light"]:not([data-color]) { --s-accent: #e8420a; }
+
+.p-nav { background: linear-gradient(var(--bg) 20%, transparent); }
+.p-nav nav a[aria-current] { background: var(--ink); color: var(--bg); }
+.p-main { padding-top: var(--nav-h); }
+.p-main > * {
+  width: min(var(--max), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+/* ───────────── top of the page ───────────── */
+.p-hero { display: grid; gap: clamp(1.25rem, 3vh, 2rem); padding-block: clamp(3rem, 11vh, 7.5rem) clamp(3rem, 9vh, 6rem); }
+.p-hero > * { animation: p-rise 0.9s var(--ease) both; }
+.p-hero > :nth-child(2) { animation-delay: 0.08s; }
+.p-hero > :nth-child(3) { animation-delay: 0.16s; }
+.p-hero > :nth-child(4) { animation-delay: 0.24s; }
+@keyframes p-rise { from { opacity: 0; transform: translateY(1.5rem); } }
+
+.p-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.p-crumbs li { display: flex; align-items: center; gap: 0.6rem; }
+.p-crumbs li + li::before { content: "/"; opacity: 0.5; }
+.p-crumbs a { transition: color 0.25s ease; }
+.p-crumbs a:hover { color: var(--ink); }
+.p-crumbs [aria-current] { color: var(--accent); }
+
+.p-h1 {
+  max-width: 17ch;
+  font-family: var(--display);
+  font-size: clamp(2.7rem, 7.6vw, 6.75rem);
+  font-weight: 700;
+  font-stretch: 80%;
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+/* The direct answer. It is the text an assistant or a search result will quote, so it is easy to read. */
+.p-answer {
+  max-width: 58rem;
+  font-size: clamp(1.15rem, 1.9vw, 1.6rem);
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+  color: color-mix(in srgb, var(--ink) 86%, transparent);
+  text-wrap: pretty;
+}
+
+/* ───────────── a part of the page: label on the side, content next to it ───────────── */
+.p-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(2.5rem, 7vh, 5rem);
+  border-top: 1px solid var(--line);
+}
+.p-row > header { display: grid; gap: 0.9rem; align-content: start; position: sticky; top: calc(var(--nav-h) + 1.5rem); align-self: start; }
+.p-h2 { font-family: var(--display); font-size: clamp(1.6rem, 2.6vw, 2.4rem); font-weight: 700; font-stretch: 84%; line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+.p-row-body { display: grid; gap: 1.5rem; align-content: start; min-width: 0; }
+.p-row-body > .s-p { max-width: 46rem; font-size: 1.08rem; color: color-mix(in srgb, var(--ink) 78%, transparent); }
+
+.p-n { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+/* blocks: a title and a short text, in a grid cut by hairlines */
+.p-blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0 clamp(1.5rem, 3vw, 3rem); }
+.p-blocks li { display: grid; gap: 0.55rem; align-content: start; padding-block: 1.5rem; border-top: 1px solid var(--line); }
+.p-blocks h3 { font-family: var(--display); font-size: 1.3rem; font-weight: 700; font-stretch: 88%; line-height: 1.15; letter-spacing: -0.01em; }
+.p-blocks p { font-size: 0.98rem; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
+
+.p-checks { display: grid; gap: 0; max-width: 50rem; }
+.p-checks li { position: relative; padding: 1rem 0; padding-inline-start: 2rem; border-top: 1px solid var(--line); font-size: 1.05rem; line-height: 1.5; text-wrap: pretty; }
+.p-checks li::before { content: ""; position: absolute; inset-inline-start: 0.15rem; top: 1.55rem; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); }
+
+.p-tags { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.5rem; }
+.p-tags li { padding: 0.45rem 0.85rem; border: 1px solid var(--line); border-radius: 999px; font-family: var(--mono); font-size: 0.76rem; letter-spacing: 0.02em; color: color-mix(in srgb, var(--ink) 80%, transparent); background: color-mix(in srgb, var(--surface) 60%, transparent); }
+
+/* ───────────── questions ───────────── */
+.p-faq { max-width: 54rem; border-bottom: 1px solid var(--line); }
+.p-faq details { border-top: 1px solid var(--line); }
+.p-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.35rem; cursor: pointer; list-style: none; }
+.p-faq summary::-webkit-details-marker { display: none; }
+.p-faq h3 { font-family: var(--display); font-size: clamp(1.1rem, 1.6vw, 1.35rem); font-weight: 600; font-stretch: 90%; line-height: 1.25; letter-spacing: -0.01em; transition: color 0.25s ease; }
+.p-faq summary:hover h3 { color: var(--accent); }
+.p-faq summary i { position: relative; flex: none; width: 1.9rem; height: 1.9rem; border: 1px solid var(--line); border-radius: 50%; transition: transform 0.4s var(--ease), background-color 0.3s ease; }
+.p-faq summary i::before,
+.p-faq summary i::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: 0.65rem; height: 1.5px; background: currentColor; translate: -50% -50%; }
+.p-faq summary i::after { rotate: 90deg; transition: rotate 0.4s var(--ease); }
+.p-faq details[open] summary i { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.p-faq details[open] summary i::after { rotate: 0deg; }
+.p-faq details > p { max-width: 46rem; padding-bottom: 1.6rem; font-size: 1.02rem; line-height: 1.65; color: var(--muted); text-wrap: pretty; }
+
+/* ───────────── large link rows ───────────── */
+.p-links { border-bottom: 1px solid var(--line); }
+.p-links li { --row: var(--accent); border-top: 1px solid var(--line); }
+.p-links a {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1.1fr) minmax(0, 1.6fr) auto;
+  align-items: center;
+  gap: 0.35rem clamp(1rem, 2.5vw, 2.5rem);
+  padding-block: clamp(1.1rem, 2.6vh, 1.75rem);
+  transition: padding-inline 0.5s var(--ease), color 0.3s ease;
+}
+.p-links a::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, color-mix(in srgb, var(--row) 16%, transparent), transparent 70%); opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
+[dir="rtl"] .p-links a::before { background: linear-gradient(to left, color-mix(in srgb, var(--row) 16%, transparent), transparent 70%); }
+.p-links a:hover { padding-inline: 1rem; }
+.p-links a:hover::before { opacity: 1; }
+.p-links a > * { position: relative; }
+.p-links .p-n { color: var(--row); }
+.p-links strong { font-family: var(--display); font-size: clamp(1.5rem, 3.1vw, 2.75rem); font-weight: 800; font-stretch: 78%; line-height: 1; letter-spacing: -0.02em; }
+.p-links-note { font-size: 0.98rem; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+.p-links-meta { grid-column: 3; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: color-mix(in srgb, var(--muted) 80%, transparent); }
+.p-links svg { grid-column: 4; grid-row: 1 / span 2; color: var(--muted); transition: transform 0.4s var(--ease), color 0.3s ease; }
+.p-links a:hover svg { color: var(--row); transform: translate(3px, -3px); }
+[dir="rtl"] .p-links svg { scale: -1 1; }
+
+/* ───────────── case study ───────────── */
+.p-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0 clamp(1.5rem, 3vw, 3rem); border-bottom: 1px solid var(--line); }
+.p-facts > div { display: grid; gap: 0.4rem; align-content: start; padding-block: 1.2rem; border-top: 1px solid var(--line); }
+.p-facts dt { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.p-facts dd { font-size: 1.02rem; line-height: 1.4; }
+.p-shot { overflow: hidden; border: 1px solid var(--line); border-radius: 1.1rem; background: var(--surface); box-shadow: var(--shadow); }
+.p-shot img { display: block; width: 100%; height: auto; }
+.p-next { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 2rem; border-top: 1px solid var(--line); }
+.p-next a { display: grid; gap: 0.3rem; }
+.p-next a:last-child { text-align: end; }
+.p-next span { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.p-next strong { font-family: var(--display); font-size: clamp(1.3rem, 2.4vw, 2rem); font-weight: 800; font-stretch: 80%; letter-spacing: -0.02em; transition: color 0.25s ease; }
+.p-next a:hover strong { color: var(--accent); }
+
+/* ───────────── the last step ───────────── */
+.p-cta { container-type: inline-size; display: grid; gap: 1.5rem; padding-block: clamp(4rem, 13vh, 9rem); border-top: 1px solid var(--line); }
+.p-cta-h { font-family: var(--display); font-size: clamp(3rem, 11cqi, 9rem); font-weight: 800; font-stretch: 76%; line-height: 0.9; letter-spacing: -0.03em; text-wrap: balance; }
+.p-cta .s-lead { max-width: 40rem; }
+.p-cta-mail a {
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 5.4cqi, 4.25rem);
+  font-weight: 700;
+  font-stretch: 80%;
+  letter-spacing: -0.02em;
+  text-decoration: underline color-mix(in srgb, var(--accent) 60%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  transition: color 0.3s ease, text-decoration-color 0.3s ease;
+}
+.p-cta-mail a:hover { color: var(--accent); text-decoration-color: currentColor; }
+
+/* ───────────── the services part of the home page ───────────── */
+.s-services .p-links { margin-top: clamp(1rem, 3vh, 2rem); }
+.s-study { margin-top: 0.4rem; }
+.s-foot-links { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
+
+/* ───────────── Arabic ───────────── */
+/* Arabic letters join: letter-spacing breaks the words, and there are no capitals. */
+.p-root:lang(ar) {
+  /* The Arabic font is first. (The Latin fonts come with a metric fallback
+     that is the system Arial, and Arial would draw the Arabic letters.) */
+  --display: var(--font-arabic), var(--font-sans), sans-serif;
+  --mono: var(--font-arabic), var(--font-sans), sans-serif;
+  font-family: var(--font-arabic), var(--font-sans), system-ui, sans-serif;
+}
+.p-root:lang(ar) :where(.p-h1, .p-h2, .p-blocks h3, .p-faq h3, .p-links strong, .p-cta-h, .s-eyebrow, .p-links-meta, .p-facts dt, .s-foot-row, .p-tags li, .p-n) { letter-spacing: 0; font-stretch: 100%; }
+.p-root:lang(ar) .p-h1 { line-height: 1.25; font-size: clamp(2.4rem, 6.4vw, 5.5rem); max-width: 20ch; }
+.p-root:lang(ar) .p-cta-h { line-height: 1.25; font-size: clamp(2.6rem, 9cqi, 7rem); }
+.p-root:lang(ar) .p-h2 { line-height: 1.3; }
+.p-root:lang(ar) .p-links strong { line-height: 1.3; font-size: clamp(1.4rem, 2.6vw, 2.2rem); }
+.p-root:lang(ar) .s-em { font-family: inherit; font-style: normal; font-weight: 700; font-size: 1em; }
+.p-root:lang(ar) :where(.p-answer, .p-blocks p, .p-faq details > p, .p-links-note, .p-checks li, .s-lead) { line-height: 1.9; }
+.p-root:lang(ar) .s-eyebrow, .p-root:lang(ar) .s-foot-row { font-size: 0.82rem; }
+/* Latin names inside Arabic text keep the Latin fonts and their own direction. */
+.p-root:lang(ar) [dir="ltr"] { --display: var(--font-display), var(--font-sans), sans-serif; font-family: var(--display); unicode-bidi: isolate; }
+
+/* ───────────── small screens ───────────── */
+@media (max-width: 767px) {
+  .p-nav-mail { display: none; }
+  .p-row { grid-template-columns: 1fr; gap: 1.25rem; }
+  .p-row > header { position: static; }
+  .p-links a { grid-template-columns: 2rem minmax(0, 1fr) auto; }
+  .p-links-note, .p-links-meta { grid-column: 2; }
+  .p-links svg { grid-column: 3; grid-row: 1; }
+  .p-next a:last-child { text-align: start; }
+  .p-root .s-foot-row { padding-bottom: 5.5rem; }
+}
+@media (max-width: 420px) {
+  .p-nav .s-nav-actions { gap: 0.35rem; }
+  .p-nav nav a { padding: 0.5rem 0.62rem; }
+}
+@media print {
+  .p-nav, .s-backdrop { display: none; }
+}

@@ -1,10 +1,10 @@
 "use client"
 import dynamic from "next/dynamic"
-import { Instrument_Serif } from "next/font/google"
 import Link from "next/link"
 import { Component, useEffect, type ReactNode } from "react"
 import SmoothScrollProvider from "@/components/scroll/smooth-scroll-provider"
 import { profile } from "@/lib/portfolio-data"
+import { routes } from "@/lib/site-content"
 import { showcaseProjects as projects } from "./order"
 import Aurora from "./aurora"
 import Cursor from "./cursor"
@@ -12,12 +12,10 @@ import Intro from "./intro"
 import { MuscatClock, useScrollState } from "./motion"
 import { Nav, THEME_KEY } from "./nav"
 import { accentFor } from "./palette"
-import { About, Contact, Experience, Hero, Skills, StackStrip, Statement, Work } from "./sections"
+import { About, Contact, Experience, Hero, Services, Skills, StackStrip, Statement, Work } from "./sections"
 import { setStage, useStage } from "./store"
 import "./showcase.css"
-
-// The italic serif for the key words in headings.
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-serif" })
+import "@/components/site/pages.css"
 
 // three.js is browser-only and heavy — it loads after the page text has painted.
 const StageCanvas = dynamic(() => import("./stage-canvas"), { ssr: false })
@@ -103,7 +101,7 @@ export default function ShowcaseApp() {
   return (
     <SmoothScrollProvider>
       <div
-        className={`s-root ${serif.variable}`}
+        className="s-root"
         data-theme={dark ? "dark" : "light"}
         data-mode={mode}
         data-ready={ready && !failed}
@@ -132,6 +130,7 @@ export default function ShowcaseApp() {
           <About />
           <Experience />
           <Skills />
+          <Services />
           <Contact />
         </main>
         <footer className="s-foot">
@@ -146,6 +145,13 @@ export default function ShowcaseApp() {
               {profile.location}
               <MuscatClock />
             </span>
+            <Link href={routes.work}>Case studies</Link>
+            <Link href={routes.services}>Services</Link>
+            <Link href={routes.hire}>Hire</Link>
+            {/* A plain link: the Arabic page has its own root layout. */}
+            <a href={routes.ar} lang="ar" hrefLang="ar">
+              العربية
+            </a>
             <Link href="/old" prefetch={false}>
               Previous version
             </Link>

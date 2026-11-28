@@ -139,7 +139,7 @@ const SKILL_META: Record<string, IconDef> = {
 }
 
 const BIO =
-  "I'm a senior software engineer with 12+ years turning hard problems into shipped products — real-time rig monitoring for oil & gas, blockchain and crypto platforms, and AI/LLM systems with RAG. I've led teams from a blank repo to production and enjoy owning a feature end-to-end: backend, frontend, infra, and the messy bits in between."
+  "I'm a senior software engineer with 14+ years turning hard problems into shipped products — real-time rig monitoring for oil & gas, blockchain and crypto platforms, and AI/LLM systems with RAG. I've led teams from a blank repo to production and enjoy owning a feature end-to-end: backend, frontend, infra, and the messy bits in between."
 
 const BIO2 =
   "I move fast without breaking things that matter, care about clean architecture and developer experience, and like shipping software people actually enjoy using — this site included."
@@ -170,7 +170,7 @@ export function AboutApp() {
         </div>
         <div className="mt-1 rounded-lg px-3 py-2">
           <p className="text-sm text-foreground/80">Highlights</p>
-          <p className="truncate text-xs text-muted-foreground">12+ yrs · 20+ projects…</p>
+          <p className="truncate text-xs text-muted-foreground">14+ yrs · 20+ projects…</p>
         </div>
       </aside>
       <div className="p-7">

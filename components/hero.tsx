@@ -148,7 +148,7 @@ export default function Hero() {
           <h1>Farhad Navayazdan — Senior Software Engineer in Muscat, Oman</h1>
           <p>
             Farhad Navayazdan (falhad) is a senior software engineer and software engineer based in
-            Muscat, Oman, with 12+ years of experience. He builds AI and LLM software — including RAG
+            Muscat, Oman, with 14+ years of experience. He builds AI and LLM software — including RAG
             (retrieval-augmented generation) systems and AI agents — alongside real-time monitoring
             platforms, blockchain applications, and full-stack web and mobile products using Rust,
             Next.js, Kotlin, Python and Spring Boot. Available for senior software engineering and AI

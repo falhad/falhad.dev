@@ -8,6 +8,8 @@ export type Project = {
   description: string
   technologies: string[]
   links: { demo?: string; github?: string }
+  // True when the product had a public site that is not online now.
+  offline?: boolean
   // Optional cover image (screenshot) shown in Selected Work. When absent, a
   // branded gradient card is rendered instead.
   image?: string
@@ -62,6 +64,10 @@ export const profile = {
   title: "Senior Software Engineer",
   tagline: "I build fast, delightful software — from oil & gas monitoring to blockchain and AI.",
   location: "Muscat, Oman",
+  // Years of experience. Every page, the metadata and /llms.txt read this value.
+  years: "14+",
+  // Open to both: contract or freelance projects, and senior full-time roles.
+  availability: "Open to contract projects and senior roles in Oman, and to remote work worldwide",
   email: "hi@farhad.work",
   phoneDisplay: "+968 90130747",
   phoneTel: "+96890130747",
@@ -72,7 +78,7 @@ export const profile = {
   avatar:
     "https://storage.rxresu.me/cm3e7oe3l00mgdbpo4c2nq7yn/pictures/cm3e7oe3l00mgdbpo4c2nq7yn.jpg",
   summary:
-    "Senior Software Engineer with 12+ years of experience translating business needs into software systems. Owns the development process from requirements analysis and system design through implementation and delivery. Experienced in enterprise and industrial environments, with a focus on maintainable systems that evolve with the business.",
+    "Senior Software Engineer with 14+ years of experience translating business needs into software systems. Owns the development process from requirements analysis and system design through implementation and delivery. Experienced in enterprise and industrial environments, with a focus on maintainable systems that evolve with the business.",
 }
 
 export const projects: Project[] = [
@@ -106,7 +112,8 @@ export const projects: Project[] = [
     description:
       "AI-powered energy platform with a scalable, event-driven backend (Python, async processing) and a modern Next.js frontend.",
     technologies: ["Python", "Async", "Event-driven", "Next.js"],
-    links: { demo: "https://nova.ai-energy.om" },
+    links: {},
+    offline: true,
     image: "/images/projects/ai-energy.jpg",
     position: [-2.9, 3.0, -2],
     color: "#e879f9", // fuchsia
@@ -127,7 +134,8 @@ export const projects: Project[] = [
     description:
       "Cryptocurrency exchange for buying and selling popular digital currencies — a secure, scalable platform built with Spring Boot and Jetpack Compose (Android & Desktop).",
     technologies: ["Spring Boot", "Jetpack Compose", "Kotlin"],
-    links: { demo: "https://biratex.com/en/" },
+    links: {},
+    offline: true,
     position: [3.7, 1.9, -2],
     color: "#22d3ee", // cyan
   },
@@ -467,7 +475,7 @@ export const awards: AwardItem[] = [
 ]
 
 export const stats = [
-  { value: "12+", label: "Years shipping" },
+  { value: profile.years, label: "Years shipping" },
   { value: "20+", label: "Projects delivered" },
   { value: String(experiences.length), label: "Teams & companies" },
 ]

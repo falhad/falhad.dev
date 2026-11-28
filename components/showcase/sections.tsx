@@ -1,11 +1,14 @@
 "use client"
 import { useState } from "react"
+import Link from "next/link"
 import { ArrowDown, ArrowUpRight, Check, Copy, FileText, Github, Linkedin, Mail, Phone } from "lucide-react"
 import Reveal from "@/components/scroll/reveal"
 import Magnetic from "@/components/motion/magnetic"
 import {
   awards, certifications, coreSkills, education, experiences, languages, moreProjects, profile, projects, skills, stats,
 } from "@/lib/portfolio-data"
+import { LinkRows } from "@/components/site/parts"
+import { routes, services, studyForProject } from "@/lib/site-content"
 import { DeviceFrame } from "./device-frame"
 import { showcaseProjects } from "./order"
 import { SKILL_ICONS } from "./icons"
@@ -69,7 +72,7 @@ export function Hero() {
         <div className="s-anchor-phone" data-stage="hero-phone" />
       </div>
       <p className="s-eyebrow s-hero-eyebrow" data-rise>
-        <i className="s-dot" aria-hidden /> Open to new projects <span aria-hidden>/</span> {profile.location}
+        <i className="s-dot" aria-hidden /> Open to projects and roles <span aria-hidden>/</span> {profile.location}
         <MuscatClock />
       </p>
       <div className="s-hero-name">
@@ -165,6 +168,17 @@ export function StackStrip() {
 
 /* ─────────────────────────────── work ─────────────────────────────── */
 
+/** The link from a product to its case study page. */
+function StudyLink({ name }: { name: string }) {
+  const study = studyForProject(name)
+  if (!study) return null
+  return (
+    <Link href={routes.study(study.slug)} className="s-link" aria-label={`${name}: read the case study`}>
+      Read the case study <ArrowUpRight size={15} />
+    </Link>
+  )
+}
+
 export function Work() {
   const step = useStage((s) => s.step)
   const mode = useStage((s) => s.mode)
@@ -199,8 +213,14 @@ export function Work() {
                           {hostLabel(p.links.demo)} <ArrowUpRight size={15} />
                         </Ext>
                       ) : (
-                        <span className="s-muted">Not public</span>
+                        <span className="s-muted">{p.offline ? "Not online now" : "Not public"}</span>
                       )}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Story</dt>
+                    <dd>
+                      <StudyLink name={p.name} />
                     </dd>
                   </div>
                 </dl>
@@ -454,6 +474,31 @@ export function Skills() {
   )
 }
 
+/* ─────────────────────────────── services ─────────────────────────────── */
+
+/** What a client can ask for. Each row opens a page with the full answer. */
+export function Services() {
+  return (
+    <section id="services" data-sec className="s-sec s-services">
+      <Head index="05" eyebrow="Services" title="How I can *help.*" lead={`${profile.availability}.`} />
+      <Reveal y={24}>
+        <LinkRows
+          label="Services"
+          rows={[
+            ...services.map((s) => ({
+              href: routes.service(s.slug),
+              name: s.name,
+              note: s.deliver.map((d) => d.title).slice(0, 3).join(" · "),
+              meta: "Oman · Remote",
+            })),
+            { href: routes.hire, name: "Hire me", note: "Contract projects and senior full-time roles.", meta: "Oman · Remote" },
+          ]}
+        />
+      </Reveal>
+    </section>
+  )
+}
+
 /* ─────────────────────────────── contact ─────────────────────────────── */
 
 export function Contact() {
@@ -472,12 +517,12 @@ export function Contact() {
       <div className="s-contact-text">
         <Reveal y={24}>
           <p className="s-eyebrow s-rule">
-            <span>05</span> Contact
+            <span>06</span> Contact
           </p>
         </Reveal>
         <Words text={"Let\u2019s build\n*something.*"} className="s-cta" />
         <Reveal y={16} delay={0.15}>
-          <p className="s-lead">Open to AI and LLM systems, real-time platforms, and products from zero to launch.</p>
+          <p className="s-lead">Open to contract projects and senior roles: AI and LLM systems, real-time platforms, and products from zero to launch.</p>
         </Reveal>
         <Reveal y={24}>
           <p className="s-mail">

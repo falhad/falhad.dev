@@ -10,22 +10,17 @@ import {
   awards,
   stats,
 } from "@/lib/portfolio-data"
+import { pageMetadata } from "@/lib/seo"
 import ResumeActions from "@/components/resume/resume-actions"
 
 // A plain, server-rendered resume — selectable text, real headings and lists,
 // so it's readable by ATS scanners and search engines (unlike the 3D scene and
 // the PDF). Doubles as the fast path for recruiters who won't scroll the desk.
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Resume",
-  description:
-    "Resume of Farhad Navayazdan — Senior Software Engineer in Muscat, Oman. 12+ years across AI/LLM, RAG, real-time systems, blockchain, and full-stack web & mobile.",
-  alternates: { canonical: "/resume" },
-  openGraph: {
-    title: "Farhad Navayazdan — Resume",
-    description: "Senior Software Engineer · Muscat, Oman · 12+ years · AI/LLM, Rust, Next.js.",
-    url: "/resume",
-  },
-}
+  description: `Resume of ${profile.name} — Senior Software Engineer in Muscat, Oman. ${profile.years} years across AI/LLM, RAG, real-time systems, blockchain, and full-stack web & mobile.`,
+  path: "/resume",
+})
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (

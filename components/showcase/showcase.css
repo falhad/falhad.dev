@@ -931,6 +931,8 @@ html[data-s-seen] .s-intro { display: none; }
   .s-core-n { margin-bottom: 1.2rem; }
   .s-contact { min-height: 0; }
   .s-foot-row { padding-bottom: 5.5rem; }
+  /* The narrow letters are a little wider at this size: keep the whole name inside the page. */
+  .s-wordmark span { font-size: 13.6cqi; }
 }
 @media (min-width: 768px) and (max-width: 1100px) {
   .s-core { grid-template-columns: repeat(3, minmax(0, 1fr)); }

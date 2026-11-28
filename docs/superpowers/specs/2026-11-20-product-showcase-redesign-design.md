@@ -355,3 +355,54 @@ Farhad liked the fourth pass but not the hero cards and the contact card. A firs
 - **Contact: no object.** One column. The headline is `min(15.5cqi, 25svh)` and the email is `min(8.2cqi, 12svh)`, so they are very large but the section still fits one screen.
 - **Product screens.** New captures (webp) for aiassist.chat, ellix.ai (1585 x 3300) and QMenu (phone, 800 x 1720). Esbaar, Parswater, Sipan and Biratex have no capture: each gets a drawn app screen (`MOCK` in `screens.ts`). Each mockup carries a "CONCEPT MOCKUP" label and shows grey bars in place of numbers, so nobody reads it as real data. A product with no capture and no mockup gets a cover with its name and facts.
 - **Open point.** On 2026-11-26 `nova.ai-energy.om` and `biratex.com` did not resolve in public DNS, so no capture was possible. The page still links to them.
+
+## Sixth pass: pages for search engines and AI assistants (2026-11-28)
+
+**Why.** The site had two URLs (`/` and `/resume`). A person who asks a search
+engine or an AI assistant "who can do AI integration in Oman" asks a long,
+specific question. One page that says everything matches few such questions.
+The goal: more pages, each with one direct answer, and the same facts as data.
+
+**Decisions by Farhad.** Full option (service pages, case studies, structured
+data, fact fixes). 14+ years. Open to both contract work and full-time roles.
+An Arabic page.
+
+**Approaches considered.**
+
+| Approach | Trade-off | Picked |
+|---|---|---|
+| Full: service pages, case studies, Arabic page, structured data | About 13 new URLs. More text to keep true. | Yes |
+| One "Work with me" page with an FAQ, plus structured data | Small. Still few URLs. | No |
+| Fix the facts only | Very small. No new match for search questions. | No |
+
+**What exists now.**
+
+- `lib/site-content.ts`: the text of the services, the hire page and the eight
+  case studies. `lib/site-content-ar.ts`: the Arabic text. Every fact comes from
+  `lib/portfolio-data.ts`. Do not add a number, a client or a result that is
+  not true.
+- `lib/seo.ts`: shared metadata, the social image, hreflang, and the builders of
+  the structured data (`Person`, `ProfessionalService` with a `Service` catalog,
+  `FAQPage`, `BreadcrumbList`, `Article` per case study).
+- Routes: `/services`, `/services/ai-integration-oman`,
+  `/services/software-development-oman`, `/hire`, `/work`, `/work/[slug]`
+  (8 pages), `/ar`.
+- `components/site/`: `PageShell` (nav, footer, theme), the page parts and
+  `pages.css`. The pages use the colours and type of the home page. They are
+  plain server-rendered HTML: no 3D and no scroll effects.
+- Two root layouts: `app/(site)` (English) and `app/(ar)` (Arabic,
+  `<html lang="ar" dir="rtl">`). A link between the two must be a plain `<a>`,
+  because the browser must load a new document.
+- `/llms.txt` is a route (`app/llms.txt/route.ts`) built from the same data.
+  `/og.png` is a route with a fixed URL, so every page can name it.
+- `profile.years` and `profile.availability` are the one source for "14+" and
+  for the availability sentence.
+- Home page: a "Story" row per product links to its case study, a Services
+  section (05) links to the service pages, and the footer links to all of them.
+- AI Energy and Biratex have no link now (`offline: true`): their domains did
+  not resolve on 2026-11-28.
+
+**Left to the owner.** The Arabic text needs a check by a native speaker. The
+case study text is built from the CV: add real results when they can be public.
+Work outside the site (LinkedIn, GitHub, Google Business Profile, Bing
+Webmaster Tools, directory listings) has more effect than the pages.
