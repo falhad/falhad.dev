@@ -3,7 +3,7 @@ import "../globals.css"
 import type React from "react"
 import { Toaster } from "@/components/ui/toaster"
 import { JsonLd } from "@/components/seo/json-ld"
-import { Analytics } from "@/components/site/analytics"
+import { Analytics, GoogleTagHead } from "@/components/site/analytics"
 import { baseMetadata, LANGUAGES, siteGraph } from "@/lib/seo"
 import { display, inter, mono, serif } from "../fonts"
 
@@ -23,6 +23,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <GoogleTagHead />
+      </head>
       <body className={`${inter.variable} ${display.variable} ${mono.variable} ${serif.variable} font-sans`}>
         <JsonLd data={siteGraph()} />
         {children}

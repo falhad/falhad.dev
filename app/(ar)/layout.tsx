@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next"
 import "../globals.css"
 import type React from "react"
 import { JsonLd } from "@/components/seo/json-ld"
-import { Analytics } from "@/components/site/analytics"
+import { Analytics, GoogleTagHead } from "@/components/site/analytics"
 import { baseMetadata, LANGUAGES, siteGraph } from "@/lib/seo"
 import { ar } from "@/lib/site-content-ar"
 import { arabic, display, inter, mono } from "../fonts"
@@ -26,6 +26,9 @@ export const viewport: Viewport = {
 export default function ArabicLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl" suppressHydrationWarning>
+      <head>
+        <GoogleTagHead />
+      </head>
       <body className={`${inter.variable} ${display.variable} ${mono.variable} ${arabic.variable}`}>
         <JsonLd data={siteGraph()} />
         {children}
