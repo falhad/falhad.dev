@@ -242,3 +242,24 @@ export function workListLd() {
     })),
   }
 }
+
+/** One blog post (schema.org BlogPosting). */
+export function blogPostLd(post: { slug: string; title: string; excerpt: string; tags: string[]; publishedAt: string; image?: string | null }) {
+  const url = abs(routes.post(post.slug))
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#post`,
+    headline: post.title,
+    description: post.excerpt,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: "en",
+    datePublished: post.publishedAt,
+    dateModified: post.publishedAt,
+    author: { "@id": PERSON_ID },
+    publisher: { "@id": PERSON_ID },
+    image: post.image ? abs(post.image) : undefined,
+    keywords: post.tags.join(", "),
+  }
+}

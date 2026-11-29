@@ -1,13 +1,17 @@
 "use client"
+import Link from "next/link"
 import { FileText, Moon, Sun } from "lucide-react"
 import { profile } from "@/lib/portfolio-data"
+import { routes } from "@/lib/site-content"
 import { setStage, useStage } from "./store"
 
-const LINKS = [
+// Most links scroll to a section of this page. `href` marks a link to another page (the blog).
+const LINKS: { id: string; label: string; href?: string }[] = [
   { id: "work", label: "Work" },
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
+  { id: "blog", label: "Blog", href: routes.blog },
   { id: "contact", label: "Contact" },
 ]
 
@@ -41,11 +45,17 @@ export function Nav() {
         <span>{profile.name}</span>
       </a>
       <nav aria-label="Sections">
-        {LINKS.map((l) => (
-          <a key={l.id} href={`#${l.id}`} aria-current={section === l.id ? "true" : undefined}>
-            {l.label}
-          </a>
-        ))}
+        {LINKS.map((l) =>
+          l.href ? (
+            <Link key={l.id} href={l.href}>
+              {l.label}
+            </Link>
+          ) : (
+            <a key={l.id} href={`#${l.id}`} aria-current={section === l.id ? "true" : undefined}>
+              {l.label}
+            </a>
+          ),
+        )}
       </nav>
       <div className="s-nav-actions">
         <button type="button" className="s-icon-btn" onClick={toggle} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}>

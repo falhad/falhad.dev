@@ -28,3 +28,6 @@ next-env.d.ts
 
 # playwright test artifacts
 .playwright-mcp/
+
+# Blog posts received from contentflow (local dev)
+.blog-data

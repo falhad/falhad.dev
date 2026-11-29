@@ -194,3 +194,23 @@
 @media print {
   .p-nav, .s-backdrop { display: none; }
 }
+
+/* ───────────── blog posts ───────────── */
+.p-post-image { margin-block: clamp(1.5rem, 4vh, 3rem); }
+.p-post-image img { max-height: 28rem; object-fit: cover; }
+.p-prose { padding-block: clamp(2rem, 6vh, 4rem); border-top: 1px solid var(--line); }
+.p-prose > * { max-width: 46rem; }
+.p-prose p, .p-prose li { font-size: 1.12rem; line-height: 1.75; color: color-mix(in srgb, var(--ink) 84%, transparent); text-wrap: pretty; }
+.p-prose p { margin-block: 0 1.25rem; }
+.p-prose h2 { margin-block: 2.75rem 1rem; font-family: var(--display); font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 700; font-stretch: 84%; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+.p-prose h3 { margin-block: 2rem 0.75rem; font-family: var(--display); font-size: clamp(1.2rem, 1.8vw, 1.5rem); font-weight: 700; font-stretch: 90%; line-height: 1.15; letter-spacing: -0.01em; }
+.p-prose ul, .p-prose ol { margin-block: 0 1.25rem; padding-inline-start: 1.4rem; }
+.p-prose li { margin-block: 0.35rem; }
+.p-prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.p-prose a:hover { text-decoration-thickness: 2px; }
+.p-prose strong { color: var(--ink); font-weight: 650; }
+.p-prose blockquote { margin: 1.5rem 0; padding-inline-start: 1.1rem; border-inline-start: 2px solid var(--accent); color: color-mix(in srgb, var(--ink) 78%, transparent); }
+.p-prose code { font-family: var(--mono); font-size: 0.92em; padding: 0.1em 0.38em; border-radius: 0.35rem; background: var(--surface); border: 1px solid var(--line); }
+.p-prose pre { max-width: 100%; overflow-x: auto; margin: 1.5rem 0; padding: 1rem 1.2rem; border-radius: 0.9rem; background: var(--surface); border: 1px solid var(--line); }
+.p-prose pre code { padding: 0; border: 0; background: none; font-size: 0.88rem; line-height: 1.6; }
+.p-sources { display: grid; gap: 0.7rem; }

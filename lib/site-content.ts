@@ -384,9 +384,11 @@ export const hire = {
 /** All content routes, for the sitemap, the page navigation and /llms.txt. */
 export const routes = {
   work: "/work",
+  blog: "/blog",
   services: "/services",
   hire: "/hire",
   ar: "/ar",
   study: (slug: string) => `/work/${slug}`,
+  post: (slug: string) => `/blog/${slug}`,
   service: (slug: string) => `/services/${slug}`,
 }

@@ -14,11 +14,12 @@ import "./pages.css"
 /** Before the first paint: use the theme the visitor chose on the home page. Dark is the default. */
 const THEME_SCRIPT = `try{var r=document.getElementById("p-root");if(localStorage.getItem("s-theme")==="light"){r.dataset.theme="light";document.documentElement.style.colorScheme="light"}else{document.documentElement.style.colorScheme="dark"}}catch(e){}`
 
-export type NavKey = "work" | "services" | "hire"
+export type NavKey = "work" | "blog" | "services" | "hire"
 
 type Labels = {
   home: string
   work: string
+  blog: string
   services: string
   hire: string
   contact: string
@@ -33,6 +34,7 @@ type Labels = {
 const EN: Labels = {
   home: "Home",
   work: "Work",
+  blog: "Blog",
   services: "Services",
   hire: "Hire",
   contact: "Contact",
@@ -47,6 +49,7 @@ const EN: Labels = {
 const AR: Labels = {
   home: "الرئيسية",
   work: "الأعمال",
+  blog: "Blog",
   services: "الخدمات",
   hire: "التوظيف",
   contact: "تواصل",
@@ -73,6 +76,7 @@ export function PageShell({
   const t = locale === "ar" ? AR : EN
   const links: { key: NavKey; href: string; label: string }[] = [
     { key: "work", href: routes.work, label: t.work },
+    ...(locale === "en" ? [{ key: "blog" as NavKey, href: routes.blog, label: t.blog }] : []),
     { key: "services", href: routes.services, label: t.services },
     { key: "hire", href: routes.hire, label: t.hire },
   ]
@@ -128,6 +132,7 @@ export function PageShell({
           <span>{t.location}</span>
           <Link href="/">{t.home}</Link>
           <Link href={routes.work}>{t.work}</Link>
+          {locale === "en" && <Link href={routes.blog}>{t.blog}</Link>}
           <Link href={routes.services}>{t.services}</Link>
           <Link href={routes.hire}>{t.hire}</Link>
           <a href={t.otherHref} lang={t.otherLang} hrefLang={t.otherLang}>

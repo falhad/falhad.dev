@@ -146,6 +146,7 @@ export default function ShowcaseApp() {
               <MuscatClock />
             </span>
             <Link href={routes.work}>Case studies</Link>
+            <Link href={routes.blog}>Blog</Link>
             <Link href={routes.services}>Services</Link>
             <Link href={routes.hire}>Hire</Link>
             {/* A plain link: the Arabic page has its own root layout. */}

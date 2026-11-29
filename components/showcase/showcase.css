@@ -885,6 +885,11 @@ html[data-s-seen] .s-intro { display: none; }
   /* The section links become a floating bar at the bottom, like in an app. */
   .s-nav nav { position: fixed; left: 50%; bottom: max(0.75rem, env(safe-area-inset-bottom)); translate: -50% 0; }
   .s-nav nav a { padding: 0.5rem 0.7rem; font-size: 0.78rem; }
+  /* Six links on a phone: make the bar fit between the screen edges. */
+  @media (max-width: 440px) {
+    .s-nav nav { max-width: calc(100vw - 1rem); }
+    .s-nav nav a { padding: 0.5rem 0.46rem; font-size: 0.74rem; }
+  }
 
   .s-hero { grid-template-rows: auto auto auto auto auto; align-content: end; gap: 1rem; padding-bottom: 5rem; }
   .s-hero .s-anchor { position: relative; inset: auto; width: 100%; height: 32svh; }
