@@ -69,3 +69,8 @@ export async function savePost(post: BlogPost): Promise<void> {
   await fs.writeFile(tmp, JSON.stringify(post, null, 2), "utf8")
   await fs.rename(tmp, final)
 }
+
+/** True when a saved post uses this image. /blog-media serves nothing else. */
+export async function isPostImage(file: string): Promise<boolean> {
+  return (await listPosts()).some((p) => p.image?.file === file)
+}
